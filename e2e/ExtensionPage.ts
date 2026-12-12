@@ -11,8 +11,8 @@ export default class ExtensionPage {
 		this.page.on('console', console.log.bind(console));
 	}
 
-	async setup(path: string) {
-		await this.page.addInitScript(() => {
+	async setup(path: string, options: Record<string, unknown> = {}) {
+		await this.page.addInitScript((storageOptions) => {
 			globalThis.messageListeners = {};
 			globalThis.sentMessages = {};
 
@@ -63,7 +63,11 @@ export default class ExtensionPage {
 				storage: {
 					local: {
 						async get() {
-							return {};
+							return storageOptions;
+						},
+						onChanged: {
+							addListener() {},
+							removeListener() {}
 						}
 					},
 					session: {
@@ -105,7 +109,7 @@ export default class ExtensionPage {
 					}
 				}
 			};
-		});
+		}, options);
 
 		await this.page.route('/', async (route) => {
 			await route.fulfill({path});

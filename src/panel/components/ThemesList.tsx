@@ -1,4 +1,5 @@
 import {
+	AccessibilityIcon,
 	BookOpenTextIcon,
 	ClapperboardIcon,
 	CodeXmlIcon,
@@ -8,10 +9,13 @@ import {
 	Link2Icon,
 	ListIcon,
 	type LucideIcon,
+	MessagesSquareIcon,
 	NavigationIcon,
 	OctagonAlertIcon,
 	PaletteIcon,
 	PencilRulerIcon,
+	PenToolIcon,
+	ShieldCheckIcon,
 	TablePropertiesIcon,
 	TextCursorInputIcon
 } from 'lucide-react';
@@ -35,7 +39,11 @@ const icons: Record<Theme['id'], LucideIcon> = {
 	'10': LayoutDashboardIcon,
 	'11': TextCursorInputIcon,
 	'12': NavigationIcon,
-	'13': BookOpenTextIcon
+	'13': BookOpenTextIcon,
+	'14': AccessibilityIcon,
+	'15': PenToolIcon,
+	'16': ShieldCheckIcon,
+	'17': MessagesSquareIcon
 };
 
 const ThemesList = () => {

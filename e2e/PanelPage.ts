@@ -1,8 +1,8 @@
 import ExtensionPage from './ExtensionPage';
 
 export default class PanelPage extends ExtensionPage {
-	async setup() {
-		await super.setup('e2e/panel.html');
+	async setup(options: Record<string, unknown> = {}) {
+		await super.setup('e2e/panel.html', options);
 
 		await this.page.addScriptTag({
 			url: '/dist/panel.js'
@@ -15,5 +15,9 @@ export default class PanelPage extends ExtensionPage {
 
 	get toggleCssButton() {
 		return this.page.getByRole('button', {name: 'CSS'});
+	}
+
+	get referencePage() {
+		return this.page.locator('.ReferencePage');
 	}
 }

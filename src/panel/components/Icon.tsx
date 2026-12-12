@@ -10,6 +10,11 @@ type IconProps = {
 
 export default function Icon({icon, title, className, ...props}: IconProps) {
 	const Component = icon;
+
+	if (!Component) {
+		return null;
+	}
+
 	return (
 		<Component
 			{...props}
