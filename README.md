@@ -13,6 +13,25 @@ guider l'évaluation de la conformité. La majeure partie des tests disposent
 d'une fonctionnalité d'aide à l'évaluation qui met en évidence les éléments
 concernés par les tests.
 
+## Support du RGAA 5 (fork neodyr)
+
+Ce fork ajoute le référentiel **RGAA 5.0 (travaux en cours)**, sélectionnable
+dans les options de l'extension : 17 thématiques, 129 critères et 295 tests du
+référentiel web, générés depuis les sources officielles du dépôt
+[DISIC/teleservice-conformite](https://github.com/DISIC/teleservice-conformite).
+
+- `node bin/buildRgaa5.mjs <chemin-du-dossier-rgaa>` génère
+  `data/references/5.json` et `data/instructions/5.json` depuis les sources
+  officielles.
+- `node bin/mapRgaa5.mjs` porte les aides à l'évaluation et les méthodologies du
+  RGAA 4.1.2 vers les tests RGAA 5 dont l'intitulé est équivalent (rapport de
+  correspondance : `doc/rgaa5-mapping.json`). Les tests sans équivalent restent
+  évaluables manuellement, sans aide automatisée.
+- Le RGAA 4.1.2 reste la version par défaut : c'est le référentiel actuellement
+  opposable pour les audits.
+- Après régénération des données, les formater pour respecter le lint du dépôt :
+  `npx biome format --write data/references/5.json data/helpers/5.json data/instructions/5.json doc/rgaa5-mapping.json`
+
 ## Fonctionnalités
 
 Pour chaque test du RGAA, l'extension présente :

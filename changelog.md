@@ -1,5 +1,14 @@
 # Changelog 2025
 
+## Non publié
+
+### Ajouts
+
+- Support du RGAA 5.0 (travaux en cours) : 17 thématiques, 129 critères et 295
+  tests du référentiel web, générés depuis les sources officielles DISIC.
+- Les tests dépourvus d'aide à l'évaluation sont désormais évaluables
+  manuellement (statuts modifiables sans activation des aides).
+
 ## 2.1.2
 
 ### Fixes

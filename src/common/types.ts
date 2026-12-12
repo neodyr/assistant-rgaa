@@ -27,7 +27,7 @@ export type CriterionReferences = {
 export type Criterion = {
 	id: `${number}.${number}`;
 	title: string;
-	level: 'A' | 'AA' | 'AAA';
+	level?: 'A' | 'AA' | 'AAA';
 	tests: Test[];
 	specialCases?: string;
 	technicalNotes?: string;

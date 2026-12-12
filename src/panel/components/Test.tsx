@@ -81,7 +81,7 @@ function Test({id, title}: TestProps) {
 					) : null}
 
 					<div className="Test-action">
-						<TestStatuses id={id} isReadOnly={!applied} />
+						<TestStatuses id={id} isReadOnly={applicable && !applied} />
 					</div>
 				</div>
 			</header>

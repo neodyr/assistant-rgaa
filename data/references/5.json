@@ -1,0 +1,2729 @@
+{
+	"name": "RGAA 5.0 (travaux en cours)",
+	"version": "5",
+	"themes": [
+		{
+			"id": "1",
+			"title": "1. Images",
+			"criteria": [
+				{
+					"id": "1.1",
+					"title": "<p>Chaque image décorative est ignorée par les technologies d’assistance</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "1.1.1",
+							"title": "<p>Chaque image décorative (balise <code>&lt;img&gt;</code>) sans légende, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;img&gt;</code> possède un attribut alt vide (alt=\"\") et est dépourvue de nom accessible.</li>\n<li>La balise <code>&lt;img&gt;</code> possède un attribut WAI-ARIA aria-hidden=\"true\"</li>\n<li>La balise <code>&lt;img&gt;</code> possède un role=\"presentation\" ou un role=\"none\" et est dépourvue de nom accessible.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.1.2",
+							"title": "<p>Chaque zone non cliquable décorative (balise <code>&lt;area&gt;</code> sans attribut href), vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;area&gt;</code> possède un attribut alt vide (alt=\"\") et est dépourvue de nom accessible ;</li>\n<li>La balise <code>&lt;area&gt;</code> possède un attribut WAI-ARIA aria-hidden=\"true\".</li>\n<li>La balise <code>&lt;area&gt;</code> possède un attribut WAI-ARIA role=\"presentation\" ou role=\"none\" et est dépourvue de nom accessible.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.1.3",
+							"title": "<p>Chaque image objet décorative (balise <code>&lt;object&gt;</code> avec l’attribut type=\"image/…\"), sans légende, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;object&gt;</code> possède un attribut WAI-ARIA aria-hidden=\"true\" ;</li>\n<li>La balise <code>&lt;object&gt;</code> est dépourvue de nom accessible ;</li>\n<li>Il n’y a aucun texte entre <code>&lt;object&gt;</code> et <code>&lt;/object&gt;</code>.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.1.4",
+							"title": "<p>Chaque image vectorielle décorative (balise <code>&lt;svg&gt;</code>), sans légende, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;svg&gt;</code> possède un attribut WAI-ARIA aria-hidden=\"true\" ;</li>\n<li>La balise <code>&lt;title&gt;</code> est absente ou vide ;</li>\n<li>La balise <code>&lt;svg&gt;</code> et ses enfants sont dépourvus d’attribut title.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.1.5",
+							"title": "<p>Chaque image bitmap décorative (balise <code>&lt;canvas&gt;</code>), sans légende, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;canvas&gt;</code> possède un attribut WAI-ARIA aria-hidden=\"true\" ;</li>\n<li>La balise <code>&lt;canvas&gt;</code> et ses enfants sont dépourvus de nom accessible ;</li>\n<li>Il n’y a aucun texte entre <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code>.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.1.6",
+							"title": "<p>Chaque image embarquée décorative (balise <code>&lt;embed&gt;</code> avec l’attribut type=\"image/…\"), sans légende, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;embed&gt;</code> possède un attribut WAI-ARIA aria-hidden=\"true\" ;</li>\n<li>La balise <code>&lt;embed&gt;</code> et ses enfants sont dépourvus de nom accessible.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.1.7",
+							"title": "<p>Chaque image décorative sans légende affichée via les styles est-elle ignorée par les technologies d'assistance ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Lorsqu’une image est associée à une légende, la note technique WCAG recommande de prévoir systématiquement un nom accessible (cf. critère 1.7). Dans ce cas, le critère 1.1 est non applicable.</p>\n<p>Dans le cas d’une image vectorielle décorative (balise <code>&lt;svg&gt;</code>) qui serait affichée au travers d’un élément <code>&lt;use href=\"…\"&gt;</code> enfant de l’élément <code>&lt;svg&gt;</code>, le test 1.1.4 s’appliquera également à l’élément <code>&lt;svg&gt;</code> associé par le biais de l’élément <code>&lt;use&gt;</code>.</p>\n<p>Si une image se trouve imbriquée dans une balise possédant un attribut aria-hidden=\"true\", alors elle sera considérée comme étant masquée pour les technologies d’assistance.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>H36</li>\n<li>H37</li>\n<li>H53</li>\n<li>F65</li>\n<li>H24</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "1.2",
+					"title": "<p>Chaque image informative possède un nom accessible</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "1.2.1",
+							"title": "<p>Chaque image informative (balise <code>&lt;img&gt;</code> ou balise possédant l’attribut WAI-ARIA role=\"img\") a-t-elle un nom accessible ?</p>\n"
+						},
+						{
+							"id": "1.2.2",
+							"title": "<p>Chaque zone d’une image réactive informative (balise <code>&lt;area&gt;</code>) a-t-elle un nom accessible ?</p>\n"
+						},
+						{
+							"id": "1.2.3",
+							"title": "<p>Chaque zone cliquable d’une image réactive côté serveur est-elle doublée d’un mécanisme utilisable quel que soit le dispositif de pointage utilisé et permettant d’accéder à la même destination ?</p>\n"
+						},
+						{
+							"id": "1.2.4",
+							"title": "<p>Chaque image vectorielle informative (balise <code>&lt;svg&gt;</code>), vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;svg&gt;</code> possède un attribut WAI-ARIA role=\"img\".</li>\n<li>La balise <code>&lt;svg&gt;</code> a un nom accessible.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.2.5",
+							"title": "<p>Chaque image objet informative (balise <code>&lt;object&gt;</code> avec l’attribut type=\"image/…\"), vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;object&gt;</code> possède un nom accessible et un attribut role=\"img\".</li>\n<li>L’élément <code>&lt;object&gt;</code> est immédiatement suivi d’un lien ou bouton adjacent permettant d’accéder à un texte équivalent.</li>\n<li>Un mécanisme permet à la personne utilisatrice de remplacer l’élément <code>&lt;object&gt;</code> par un texte équivalent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.2.6",
+							"title": "<p>Chaque image embarquée (balise <code>&lt;embed&gt;</code> avec l’attribut type=\"image/…\") informative, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;embed&gt;</code> possède un nom accessible et un attribut role=\"img\".</li>\n<li>L’élément <code>&lt;embed&gt;</code> est immédiatement suivi d’un lien ou bouton adjacent permettant d’accéder à un texte équivalent.</li>\n<li>Un mécanisme permet à la personne utilisatrice de remplacer l’élément <code>&lt;embed&gt;</code> par un texte équivalent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.2.7",
+							"title": "<p>Chaque image bitmap informative (balise <code>&lt;canvas&gt;</code>), vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;canvas&gt;</code> possède un nom accessible et un attribut role=\"img\".</li>\n<li>Un texte équivalent est présent entre les balises <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code>.</li>\n<li>L’élément <code>&lt;canvas&gt;</code> est immédiatement suivi d’un lien ou bouton adjacent permettant d’accéder à un texte équivalent.</li>\n<li>Un mécanisme permet à la personne utilisatrice de remplacer l’élément <code>&lt;canvas&gt;</code> par un texte équivalent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.2.8",
+							"title": "<p>Chaque image informative affichée via les styles a-t-elle un nom accessible ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>H67</li>\n<li>G196</li>\n<li>C9</li>\n<li>F39</li>\n<li>F38</li>\n<li>ARIA4</li>\n<li>ARIA10</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "1.3",
+					"title": "<p>Le nom accessible de chaque image informative est pertinent (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "1.3.1",
+							"title": "<p>Pour chaque image (balise <code>&lt;img&gt;</code> ou balise possédant l’attribut WAI-ARIA role=\"img\") informative, ayant un nom accessible, celui-ci est-il pertinent (hors cas particuliers) ?</p>\n<ul>\n<li>S'il est présent, le contenu de l’attribut alt est pertinent.</li>\n<li>S'il est présent, le contenu de l’attribut title est pertinent.</li>\n<li>S'il est présent, le contenu de l’attribut WAI-ARIA aria-label est pertinent.</li>\n<li>S'il est présent, le passage de texte associé via l’attribut WAI-ARIA aria-labelledby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.3.2",
+							"title": "<p>Pour chaque zone (balise <code>&lt;area&gt;</code>) d’une image réactive informative, ayant un nom accessible, celui-ci est-il pertinent (hors cas particuliers) ?</p>\n<ul>\n<li>S’il est présent, le contenu de l’attribut alt est pertinent.</li>\n<li>S'il est présent, le contenu de l’attribut title est pertinent.</li>\n<li>S'il est présent, le contenu de l’attribut WAI-ARIA aria-label est pertinent.</li>\n<li>S'il est présent, le passage de texte associé via l’attribut WAI-ARIA aria-labelledby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.3.3",
+							"title": "<p>Pour chaque image objet (balise <code>&lt;object&gt;</code> avec l’attribut type=\"image/…\") informative, ayant un nom accessible ou un texte équivalent, cette alternative est-elle pertinente (hors cas particuliers) ? S’il est présent, le contenu de l’attribut title est pertinent. S’il est présent, le contenu de l’attribut WAI-ARIA aria-label est pertinent. S’il est présent, le passage de texte associé via l’attribut WAI-ARIA aria-labelledby est pertinent. S’il est présent, le texte équivalent est pertinent.</p>\n"
+						},
+						{
+							"id": "1.3.4",
+							"title": "<p>Pour chaque image embarquée (balise <code>&lt;embed&gt;</code> avec l’attribut type=\"image/…\") informative, ayant un nom accessible ou un texte équivalent, cette alternative est-elle pertinente (hors cas particuliers) ?</p>\n<ul>\n<li>S'il est présent, le contenu de l’attribut title est pertinent.</li>\n<li>S'il est présent, le contenu de l’attribut WAI-ARIA aria-label est pertinent.</li>\n<li>S'il est présent, le passage de texte associé via l’attribut WAI-ARIA aria-labelledby est pertinent.</li>\n<li>S'il est présent, le text équivalent est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.3.5",
+							"title": "<p>Pour chaque image vectorielle (balise <code>&lt;svg&gt;</code>) informative, ayant un nom accessible, celui-ci est-il pertinent (hors cas particuliers) ?</p>\n<ul>\n<li>S'il est présent, le contenu de l’élément <code>&lt;title&gt;</code> est pertinent.</li>\n<li>S'il est présent, le contenu de l’attribut WAI-ARIA aria-label est pertinent.</li>\n<li>S'il est présent, le passage de texte associé via l’attribut WAI-ARIA aria-labelledby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.3.6",
+							"title": "<p>Pour chaque image bitmap (balise <code>&lt;canvas&gt;</code>) informative, ayant un nom accessible ou un texte équivalent, cette alternative est-elle pertinente (hors cas particuliers) ?</p>\n<ul>\n<li>S'il est présent, le contenu de l’attribut title est pertinent.</li>\n<li>S'il est présent, le contenu de l’attribut WAI-ARIA aria-label est pertinent.</li>\n<li>S'il est présent, le passage de texte associé via l’attribut WAI-ARIA aria-labelledby est pertinent.</li>\n<li>S'il est présent, le texte équivalent est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.3.7",
+							"title": "<p>Pour chaque image bitmap (balise <code>&lt;canvas&gt;</code>) informative et ayant un texte équivalent entre <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code>, celui-ci est-il correctement restitué par les technologies d’assistance ?</p>\n"
+						},
+						{
+							"id": "1.3.8",
+							"title": "<p>Pour chaque image informative ayant un nom accessible, celui-ci est-il court et concis (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "1.3.9",
+							"title": "<p>Pour chaque image informative affichée via les styles ayant un nom accessible, celui-ci est-il pertinent (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Pour s'assurer de la pertinence du nom accessible, il est possible de se référer à l'arbre de décision https://www.w3.org/WAI/tutorials/images/decision-tree/fr</p>"
+				},
+				{
+					"id": "1.4",
+					"title": "<p>Chaque image informative complexe a une description détaillée</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "1.4.1",
+							"title": "<p>Chaque image informative (balise <code>&lt;img&gt;</code>), qui nécessite une description détaillée, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe un nom accessible contenant la référence à une description détaillée adjacente à l’image ;</li>\n<li>Il existe un lien ou un bouton adjacent permettant d’accéder à la description détaillée ;</li>\n<li>Il existe une description détaillée disponible avec l'attribut aria-describedby.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.4.2",
+							"title": "<p>Chaque image objet (balise <code>&lt;object&gt;</code> avec l’attribut type=\"image/…\") informative, qui nécessite une description détaillée, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe un nom accessible contenant la référence à une description détaillée adjacente à l’image ;</li>\n<li>Il existe un lien ou un bouton adjacent permettant d’accéder à la description détaillée ;</li>\n<li>Il existe une description détaillée disponible avec l'attribut aria-describedby.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.4.3",
+							"title": "<p>Chaque image embarquée (balise <code>&lt;embed&gt;</code>) informative, qui nécessite une description détaillée, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe un nom accessible contenant la référence à une description détaillée adjacente à l’image ;</li>\n<li>Il existe un lien ou un bouton adjacent permettant d’accéder à la description détaillée.</li>\n<li>Il existe une description détaillée disponible avec l'attribut aria-describedby</li>\n</ul>\n"
+						},
+						{
+							"id": "1.4.4",
+							"title": "<p>Chaque image vectorielle (balise <code>&lt;svg&gt;</code>) informative, qui nécessite une description détaillée, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe un attribut WAI-ARIA aria-label contenant le nom accessible et une référence à une description détaillée adjacente ;</li>\n<li>Il existe un attribut WAI-ARIA aria-labelledby associant un nom accessible et un autre faisant office de description détaillée ;</li>\n<li>Il existe un attribut WAI-ARIA aria-describedby associant un passage de texte faisant office de description détaillée ;</li>\n<li>Il existe un lien ou un bouton adjacent permettant d’accéder à la description détaillée.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.4.5",
+							"title": "<p>Chaque image bitmap (balise <code>&lt;canvas&gt;</code>) informative qui nécessite une description détaillée, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe un attribut WAI-ARIA aria-label contenant le nom accessible et une référence à une description détaillée adjacente ;</li>\n<li>Il existe un attribut WAI-ARIA aria-labelledby associant le nom accessibleet un passage de texte faisant office de description détaillée ;</li>\n<li>Il existe un contenu textuel entre <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code> faisant référence à une description détaillée adjacente à l’image bitmap ;</li>\n<li>Il existe un contenu textuel entre <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code> faisant office de description détaillée ;</li>\n<li>Il existe un lien ou bouton adjacent permettant d’accéder à la description détaillée.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.4.6",
+							"title": "<p>Pour chaque image (balise <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code> avec l’attribut type=\"image\", <code>&lt;area&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code>, <code>&lt;svg&gt;</code>, <code>&lt;canvas&gt;</code>, ou possédant un attribut WAI-ARIA role=\"img\") informative, qui est accompagnée d’une description détaillée et qui utilise un attribut WAI-ARIA aria-describedby, l’attribut WAI-ARIA aria-describedby associe-t-il la description détaillée ?</p>\n"
+						},
+						{
+							"id": "1.4.7",
+							"title": "<p>Chaque balise possédant un attribut WAI-ARIA role=\"img\" informative, qui nécessite une description détaillée, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe un attribut WAI-ARIA aria-label contenant le nom accessible et une référence à une description détaillée adjacente ;</li>\n<li>Il existe un attribut WAI-ARIA aria-labelledby associant le nom accessible et un passage de texte faisant office de description détaillée ;</li>\n<li>Il existe un attribut WAI-ARIA aria-describedby associant un passage de texte faisant office de description détaillée ;</li>\n<li>Il existe un lien ou un bouton adjacent permettant d’accéder à la description détaillée.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.4.8",
+							"title": "<p>Chaque image informative affichée via les styles, qui nécessite une description détaillée, vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe un nom accessible contenant la référence à une description détaillée adjacente à l’image.</li>\n<li>Il existe un lien ou bouton contenant l'élément lui même ou adjacent permettant d’accéder à la description détaillée.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Dans le cas du SVG, le manque de support de l’élément <code>&lt;desc&gt;</code> ne permet pas son utilisation pour l’implémentation d’une description détaillée.</p>\n<p>La description détaillée adjacente peut être implémentée via une balise <code>&lt;figcaption&gt;</code>, dans ce cas le critère 1.7 doit être vérifié.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>G100</li>\n<li>G143</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "1.5",
+					"title": "<p>La description détaillée de chaque image informative complexe est pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "1.5.1",
+							"title": "<p>Chaque image (balise <code>&lt;img&gt;</code>) informative, ayant une description détaillée, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La description détaillée dans la page et signalée par le nom accessible est pertinente.</li>\n<li>La description détaillée via un lien ou un bouton adjacent est pertinente.</li>\n<li>Le passage de texte associé via l’attribut WAI-ARIA aria-describedby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.5.2",
+							"title": "<p>Chaque image objet (balise <code>&lt;object&gt;</code> avec l’attribut type=\"image/…\") informative, ayant une description détaillée, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La description détaillée dans la page et signalée par le nom accessible est pertinente.</li>\n<li>La description détaillée adjacente à l’image objet est pertinente.</li>\n<li>La description détaillée via un lien ou un bouton adjacent est pertinente.</li>\n<li>Le passage de texte associé via l’attribut WAI-ARIA aria-describedby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.5.3",
+							"title": "<p>Chaque image embarquée (balise <code>&lt;embed&gt;</code> avec l’attribut type=\"image/…\") informative, ayant une description détaillée, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La description détaillée dans la page et signalée par le nom accessible est pertinente.</li>\n<li>La description détaillée adjacente à l’image embarquée est pertinente.</li>\n<li>La description détaillée via un lien ou un bouton adjacent est pertinente.</li>\n<li>Le passage de texte associé via l’attribut WAI-ARIA aria-describedby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.5.4",
+							"title": "<p>Chaque image vectorielle (balise <code>&lt;svg&gt;</code>) informative, ayant une description détaillée, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La description détaillée dans la page et signalée par le nom accessible est pertinente.</li>\n<li>La description détaillée dans la page et signalée par le texte contenu dans la balise <code>&lt;desc&gt;</code> ou <code>&lt;title&gt;</code> est pertinente.</li>\n<li>La description détaillée adjacente contenue dans la balise <code>&lt;desc&gt;</code> est pertinente.</li>\n<li>La description détaillée via un lien ou un bouton adjacent est pertinente.</li>\n<li>Le passage de texte associé via l’attribut WAI-ARIA aria-describedby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.5.5",
+							"title": "<p>Chaque image bitmap (balise <code>&lt;canvas&gt;</code>) informative, ayant une description détaillée, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La description détaillée dans la page et signalée par le nom accessible est pertinente.</li>\n<li>La description détaillée dans la page et signalée par le texte contenu entre <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code> est pertinente.</li>\n<li>La description détaillée contenue entre <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code> est pertinente.</li>\n<li>La description détaillée adjacente à l’image bitmap est pertinente.</li>\n<li>La description détaillée via un lien ou un bouton adjacent est pertinente.</li>\n<li>Le passage de texte associé via l’attribut WAI-ARIA aria-describedby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.5.6",
+							"title": "<p>Chaque image informative affichée via les styles, ayant une description détaillée, vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La description détaillée dans la page et signalée par le nom accessible est pertinente.</li>\n<li>La description détaillée, fournie via un lien ou via un bouton contenant l'élément ou lui étant adjacent, est pertinente.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Pour s'assurer de la pertinence de la description détaillée, il est possible de se référer à l'arbre de décision https://www.w3.org/WAI/tutorials/images/decision-tree/fr</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>G144</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "1.6",
+					"title": "<p>Chaque image texte informative est, en l'absence d'un mécanisme de remplacement, remplacée par du texte stylé (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "1.6.1",
+							"title": "<p>Chaque image texte (balise <code>&lt;img&gt;</code> ou possédant un attribut WAI-ARIA role=\"img\") porteuse d’information, en l’absence d’un mécanisme de remplacement, est-elle si possible remplacée par du texte stylé (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "1.6.2",
+							"title": "<p>Chaque image texte objet (balise <code>&lt;object&gt;</code> avec l’attribut type=\"image/…\") porteuse d’information, en l’absence d’un mécanisme de remplacement, est-elle si possible remplacée par du texte stylé (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "1.6.3",
+							"title": "<p>Chaque image texte embarquée (balise <code>&lt;embed&gt;</code> avec l’attribut type=\"image/…\") porteuse d’information, en l’absence d’un mécanisme de remplacement, est-elle si possible remplacée par du texte stylé (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "1.6.4",
+							"title": "<p>Chaque image texte bitmap (balise <code>&lt;canvas&gt;</code>) porteuse d’information, en l’absence d’un mécanisme de remplacement, est-elle si possible remplacée par du texte stylé (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "1.6.5",
+							"title": "<p>Chaque image texte SVG (balise <code>&lt;svg&gt;</code>) porteuse d’information et dont le texte n’est pas complètement structuré au moyen d’éléments <code>&lt;text&gt;</code>, en l’absence d’un mécanisme de remplacement, est-elle si possible remplacée par du texte stylé (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Le texte dans les images vectorielles étant du texte réel, il n’est pas concerné par ce critère.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>G92</li>\n<li>G74</li>\n<li>G73</li>\n<li>H45</li>\n<li>ARIA6</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "1.7",
+					"title": "<p>Chaque légende d'image est correctement reliée à l'image correspondante</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "1.7.1",
+							"title": "<p>Chaque image pourvue d’une légende (balise <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code> avec l’attribut type=\"image\" ou possédant un attribut WAI-ARIA role=\"img\" associée à une légende adjacente), vérifie-t-elle, si nécessaire, ces conditions ?</p>\n<ul>\n<li>L’image (balise <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code> avec l’attribut type=\"image\" ou possédant un attribut WAI-ARIA role=\"img\") et sa légende adjacente sont contenues dans une balise <code>&lt;figure&gt;</code> ;</li>\n<li>La légende est contenue dans une balise <code>&lt;figcaption&gt;</code>.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.7.2",
+							"title": "<p>Chaque image objet pourvue d’une légende (balise <code>&lt;object&gt;</code> avec l’attribut type=\"image/…\" associée à une légende adjacente), vérifie-t-elle, si nécessaire, ces conditions ?</p>\n<ul>\n<li>L’image objet et sa légende adjacente sont contenues dans une balise <code>&lt;figure&gt;</code> ;</li>\n<li>La légende est contenue dans une balise <code>&lt;figcaption&gt;</code>.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.7.3",
+							"title": "<p>Chaque image embarquée pourvue d’une légende (balise <code>&lt;embed&gt;</code> associée à une légende adjacente), vérifie-t-elle, si nécessaire, ces conditions ?</p>\n<ul>\n<li>L’image embarquée (balise <code>&lt;embed&gt;</code>) et sa légende adjacente sont contenues dans une balise <code>&lt;figure&gt;</code> ;</li>\n<li>La légende est contenue dans une balise <code>&lt;figcaption&gt;</code>.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.7.4",
+							"title": "<p>Chaque image vectorielle pourvue d’une légende (balise <code>&lt;svg&gt;</code> associée à une légende adjacente), vérifie-t-elle-t-elle, si nécessaire, ces conditions ?</p>\n<ul>\n<li>L’image vectorielle (balise <code>&lt;svg&gt;</code>) et sa légende adjacente sont contenues dans une balise <code>&lt;figure&gt;</code> ;</li>\n<li>La légende est contenue dans une balise <code>&lt;figcaption&gt;</code>.</li>\n</ul>\n"
+						},
+						{
+							"id": "1.7.5",
+							"title": "<p>Chaque image bitmap pourvue d’une légende (balise <code>&lt;canvas&gt;</code> associée à une légende adjacente), vérifie-t-elle, si nécessaire, ces conditions ?</p>\n<ul>\n<li>L’image bitmap (balise <code>&lt;canvas&gt;</code>) et sa légende adjacente sont contenues dans une balise <code>&lt;figure&gt;</code> ;</li>\n<li>La légende est contenue dans une balise <code>&lt;figcaption&gt;</code>.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Les images légendées doivent par ailleurs respecter le critère 1.2 et le critère 1.3 relatifs aux images informatives.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>G92</li>\n<li>F67</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "2",
+			"title": "2. Cadres",
+			"criteria": [
+				{
+					"id": "2.1",
+					"title": "<p>Chaque cadre a un titre</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "2.1.1",
+							"title": "<p>Chaque cadre (balise <code>&lt;iframe&gt;</code> ou <code>&lt;frame&gt;</code>) a-t-il attribut title ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>H64</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "2.2",
+					"title": "<p>Chaque titre de cadre est pertinent</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "2.2.1",
+							"title": "<p>Chaque titre de cadre est-il pertinent ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>H64</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "3",
+			"title": "3. Couleurs",
+			"criteria": [
+				{
+					"id": "3.1",
+					"title": "<p>L’information ne doit pas être donnée uniquement par la couleur</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "3.1.1",
+							"title": "<p>Pour chaque mot ou ensemble de mots dont la mise en couleur est porteuse d’information, l’information ne doit pas être donnée uniquement par la couleur. Cette règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "3.1.2",
+							"title": "<p>Pour chaque indication de couleur donnée par un texte, l’information ne doit pas être donnée uniquement par l'indication de la couleur. Cette règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "3.1.3",
+							"title": "<p>Pour chaque image véhiculant une information, l’information ne doit pas être donnée uniquement par la couleur. Cette règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "3.1.4",
+							"title": "<p>Pour chaque propriété CSS déterminant une couleur et véhiculant une information, l’information ne doit pas être donnée uniquement par la couleur. Cette règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "3.1.5",
+							"title": "<p>Pour chaque média temporel véhiculant une information, l’information ne doit pas être donnée uniquement par la couleur. Cette règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "3.1.6",
+							"title": "<p>Pour chaque média non temporel véhiculant une information, l’information ne doit pas être donnée uniquement par la couleur. Cette règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "3.1.7",
+							"title": "<p>Chaque lien texte signalé uniquement par la couleur, et dont la nature n’est pas évidente, vérifie-t-il ces conditions ?</p>\n<ul>\n<li>La couleur du lien a un rapport de contraste supérieur ou égal à 3:1 par rapport au texte environnant.</li>\n<li>Le lien dispose d’une indication visuelle au survol autre qu’un changement de couleur.</li>\n<li>Le lien dispose d’une indication visuelle au focus autre qu’un changement de couleur.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Si les modes clair et sombre sont mis à disposition (prefers-color-scheme: dark/light), alors les deux modes doivent être vérifiés et conformes. Les préférences configurées par la personne utilisatrice ne sont pas concernées.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>1.4.1 (A) Use of color</li>\n</ul>",
+							"techniques": "<ul>\n<li>G14</li>\n<li>G182</li>\n<li>G111</li>\n<li>G117</li>\n<li>G138</li>\n<li>G205</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "3.2",
+					"title": "<p>Le contraste entre la couleur du texte et celle de son arrière-plan est suffisamment élevé (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "3.2.1",
+							"title": "<p>Le texte et le texte en image sans effet de graisse d’une taille restituée inférieure à 24px vérifient-ils une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le rapport de contraste entre le texte et son arrière-plan est de 4.5:1, au moins.</li>\n<li>Un mécanisme permet à la personne utilisatrice d’afficher le texte avec un rapport de contraste de 4.5:1, au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "3.2.2",
+							"title": "<p>Le texte et le texte en image en gras d’une taille restituée inférieure à 18,5px vérifient-ils une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le rapport de contraste entre le texte et son arrière-plan est de 4.5:1, au moins.</li>\n<li>Un mécanisme permet à la personne utilisatrice d’afficher le texte avec un rapport de contraste de 4.5:1, au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "3.2.3",
+							"title": "<p>Le texte et le texte en image sans effet de graisse d’une taille restituée supérieure ou égale à 24px vérifient-ils une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le rapport de contraste entre le texte et son arrière-plan est de 3:1, au moins.</li>\n<li>Un mécanisme permet à la personne utilisatrice d’afficher le texte avec un rapport de contraste de 3:1, au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "3.2.4",
+							"title": "<p>Le texte et le texte en image en gras d’une taille restituée supérieure ou égale à 18,5px vérifient-ils une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le rapport de contraste entre le texte et son arrière-plan est de 3:1, au moins.</li>\n<li>Un mécanisme permet à la personne utilisatrice d’afficher le texte avec un rapport de contraste de 3:1, au moins.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Si les modes clair et sombre sont mis à disposition (prefers-color-scheme: dark/light), alors les deux modes doivent être vérifiés et conformes. Les préférences configurées par la personne utilisatrice ne sont pas concernées.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.3 (AA) Contrast (Minimum)</li>\n</ul>",
+							"techniques": "<ul>\n<li>G18</li>\n<li>G136</li>\n<li>G148</li>\n<li>G174</li>\n<li>G145</li>\n<li>C29</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "3.3",
+					"title": "<p>Les couleurs utilisées dans les composants d'interface et les éléments graphiques qui transmettent une information sont suffisamment contrastées (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "3.3.1",
+							"title": "<p>Le rapport de contraste entre les couleurs d’un composant d’interface dans ses différents états et la couleur d’arrière-plan contigüe vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le rapport de contraste est de 3:1, au moins.</li>\n<li>Un mécanisme permet un rapport de contraste de 3:1, au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "3.3.2",
+							"title": "<p>Le rapport de contraste des différentes couleurs composant un élément graphique, lorsqu’elles sont nécessaires à sa compréhension, et la couleur d’arrière-plan contigüe, vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le rapport de contraste est de 3:1, au moins.</li>\n<li>Un mécanisme permet un rapport de contraste de 3:1, au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "3.3.3",
+							"title": "<p>Le rapport de contraste de chaque couleur nécessaire à la compréhension d’un élément graphique, vérifie-t-il une de ces conditions (hors cas particuliers) ? Le rapport de contraste est de 3:1, au moins. Un mécanisme permet d'assurer ce rapport.</p>\n"
+						},
+						{
+							"id": "3.3.4",
+							"title": "<p>Dans le mécanisme qui permet d’afficher un rapport de contraste conforme, les couleurs du composant ou des éléments graphiques porteurs d’informations qui le composent, sont-elles suffisamment contrastées ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Si les modes clair et sombre sont mis à disposition (prefers-color-scheme: dark/light), alors les deux modes doivent être vérifiés et conformes. Les préférences configurées par la personne utilisatrice ne sont pas concernées et sont à évaluer avec le critère 13.18.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.11 (AA) Non-text Contrast</li>\n</ul>",
+							"techniques": "<ul>\n<li>G18</li>\n<li>G195</li>\n<li>G207</li>\n<li>G174</li>\n<li>G145</li>\n<li>G183</li>\n<li>F78</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "4",
+			"title": "4. Multimédia",
+			"criteria": [
+				{
+					"id": "4.1",
+					"title": "<p>Pour chaque média temporel pré-enregistré, le contenu textuel adjacent permet de l’identifier clairement</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.1.1",
+							"title": "<p>Le contenu textuel adjacent à chaque média temporel permet-il de l’identifier clairement ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.2.1 (A) Audio-only and Video-only (Prerecorded)</li>\n<li>1.2.3 (A) Audio Description or Media Alternative (Prerecorded)</li>\n</ul>",
+							"techniques": "<ul>\n<li>G58</li>\n<li>G69</li>\n<li>G78</li>\n<li>G158</li>\n<li>G159</li>\n<li>G173</li>\n<li>G8</li>\n<li>G166</li>\n<li>H96</li>\n<li>SM6</li>\n<li>SM7</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.2",
+					"title": "<p>Chaque son déclenché automatiquement est contrôlable par la personne utilisatrice</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.2.1",
+							"title": "<p>Chaque son déclenché automatiquement via une balise <code>&lt;object&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;embed&gt;</code>, <code>&lt;bgsound&gt;</code> ou un code JavaScript vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>Le son a une durée inférieure ou égale à 3 secondes ;</li>\n<li>Le son peut être stoppé sur action simple de la personne utilisatrice ;</li>\n<li>Le volume du son peut être contrôlé par la personne utilisatrice indépendamment du contrôle de volume du système.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.2.1 (A) Audio-only and Video-only (Prerecorded)</li>\n<li>1.2.3 (A) Audio Description or Media Alternative (Prerecorded)</li>\n</ul>",
+							"techniques": "<ul>\n<li>F30</li>\n<li>F67</li>\n<li>SM6</li>\n<li>SM7</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.3",
+					"title": "<p>Chaque média temporel a, si nécessaire, les fonctionnalités de contrôle de sa consultation</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.3.1",
+							"title": "<p>Chaque média temporel a-t-il, si nécessaire, les fonctionnalités de contrôle de sa consultation ?</p>\n"
+						},
+						{
+							"id": "4.3.2",
+							"title": "<p>Pour chaque média temporel , chaque fonctionnalité vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La fonctionnalité est atteignable par le clavier et tout dispositif de pointage ;</li>\n<li>Une fonctionnalité atteignable par le clavier et tout dispositif de pointage permettant de réaliser la même action est présente dans la page.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.3.3",
+							"title": "<p>Pour chaque média temporel, chaque fonctionnalité vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La fonctionnalité est activable par le clavier et tout dispositif de pointage ;</li>\n<li>Une fonctionnalité activable par le clavier et tout dispositif de pointage permettant de réaliser la même action et est présente dans la page.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Les contrôles ne doivent pas être masqués par les sous-titres et doivent être atteignables par tout dispositif de pointage.</p>\n<p>Les sous-titres incrustés ne sont pas concernés</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.2.2 (A) Captions (Prerecorded)</li>\n</ul>",
+							"techniques": "<ul>\n<li>G58</li>\n<li>G93</li>\n<li>G87</li>\n<li>H95</li>\n<li>SM11</li>\n<li>SM12</li>\n<li>F74</li>\n<li>F75</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.4",
+					"title": "<p>Pour chaque média temporel synchronisé pré-enregistré qui dispose d’une piste de sous-titres synchronisés ou d’une audiodescription, les fonctionnalités de contrôle de ces alternatives sont présentées au même niveau que les fonctionnalités principales</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.4.1",
+							"title": "<p>Pour chaque média temporel qui dispose d’une piste de sous-titres synchronisés ou d’une audiodescription, les fonctionnalités de contrôle de celles-ci respectent-elles ces conditions ?</p>\n<ul>\n<li>Pour chaque média temporel, la fonctionnalité qui permet d’activer et désactiver les sous-titres doit être présentée au même niveau que les fonctionnalités principales.</li>\n<li>Pour chaque média temporel, la fonctionnalité qui permet d’activer et désactiver l’audiodescription doit être présentée au même niveau que les fonctionnalités principales.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.2.2 (A) Captions (Prerecorded)</li>\n</ul>",
+							"techniques": "<ul>\n<li>G93</li>\n<li>G87</li>\n<li>SM11</li>\n<li>SM12</li>\n<li>F8</li>\n<li>F74</li>\n<li>F75</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.5",
+					"title": "<p>Chaque média temporel pré-enregistré (seulement audio, seulement vidéo, ou synchronisé) a, si nécessaire, une transcription textuelle adjacente clairement identifiable (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "4.5.1",
+							"title": "<p>Chaque média temporel pré-enregistré seulement audio, vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Il existe une transcription textuelle accessible via un lien ou bouton adjacent ;</li>\n<li>Il existe une transcription textuelle adjacente clairement identifiable.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.5.2",
+							"title": "<p>Chaque média temporel pré-enregistré seulement vidéo vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Il existe une version alternative « seulement audio » accessible via un lien ou bouton adjacent ;</li>\n<li>Il existe une version alternative « seulement audio » adjacente clairement identifiable ;</li>\n<li>Il existe une transcription textuelle accessible via un lien ou bouton adjacent ;</li>\n<li>Il existe une transcription textuelle adjacente clairement identifiable ;</li>\n<li>Il existe une audiodescription synchronisée ;</li>\n<li>Il existe une version alternative avec une audiodescription synchronisée accessible via un lien ou bouton adjacent.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.5.3",
+							"title": "<p>Chaque média temporel pré-enregistré synchronisé vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Il existe une transcription textuelle accessible via un lien ou bouton adjacent.</li>\n<li>Il existe une transcription textuelle adjacente clairement identifiable.</li>\n<li>Il existe une audiodescription synchronisée.</li>\n<li>Il existe une version alternative avec une audiodescription synchronisée accessible via un lien ou bouton adjacent.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.2.5 (AA) Audio Description (Prerecorded)</li>\n</ul>",
+							"techniques": "<ul>\n<li>G8</li>\n<li>G58</li>\n<li>G78</li>\n<li>G173</li>\n<li>H96</li>\n<li>SM1</li>\n<li>SM2</li>\n<li>SM6</li>\n<li>SM7</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.6",
+					"title": "<p>La transcription textuelle de chaque média temporel pré-enregistré (seulement audio, seulement vidéo, ou synchronisé) est pertinente (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "4.6.1",
+							"title": "<p>. Pour chaque média temporel pré-enregistré seulement audio, ayant une transcription textuelle, celle-ci est-elle pertinente (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "4.6.2",
+							"title": "<p>La transcription textuelle de chaque média temporel pré-enregistré seulement vidéo est pertinente</p>\n"
+						},
+						{
+							"id": "4.6.3",
+							"title": "<p>La transcription textuelle de chaque média temporel pré-enregistré synchronisé est pertinente</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.2.5 (AA) Audio Description (Prerecorded)</li>\n</ul>",
+							"techniques": "<ul>\n<li>SM1</li>\n<li>SM2</li>\n<li>SM6</li>\n<li>SM7</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.7",
+					"title": "<p>Chaque média temporel synchronisé a, si nécessaire, des sous-titres synchronisés (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.7.1",
+							"title": "<p>Chaque média temporel synchronisé vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le média temporel synchronisé possède des sous-titres synchronisés ;</li>\n<li>Il existe une version alternative possédant des sous-titres synchronisés accessible via un lien ou bouton adjacent.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.7.2",
+							"title": "<p>Pour chaque média temporel synchronisé possédant des sous-titres synchronisés diffusés via une balise <code>&lt;track&gt;</code>, la balise <code>&lt;track&gt;</code> possède-t-elle un attribut kind=\"captions\" ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>G68</li>\n<li>G100</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.8",
+					"title": "<p>Les sous-titres synchronisés de chaque média temporel synchronisé sont pertinents</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.8.1",
+							"title": "<p>Pour chaque média temporel synchronisé pré-enregistré ayant des sous-titres synchronisés, une piste de sous-titres au moins respecte-t-elle ces conditions (hors cas particulier) ?</p>\n<ul>\n<li>Les sous-titres sont dans la langue de la vidéo ;</li>\n<li>Les sous-titres sont pertinents ;</li>\n<li>Les sous-titres sont correctement synchronisés.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.8.2",
+							"title": "<p>Pour chaque média temporel synchronisé en direct ayant des sous-titres synchronisés, une piste de sous-titres au moins respecte-t-elle ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Les sous-titres sont dans la langue de la vidéo ;</li>\n<li>Les sous-titres sont pertinents ;</li>\n<li>Les sous-titres sont correctement synchronisés.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.8.3",
+							"title": "<p>Pour chaque média temporel ayant des sous titres synchronisés, aucun contenu additionnel ne les masque. Cette règle est-elle respectée?</p>\n"
+						}
+					],
+					"technicalNotes": "<ul>\n<li>Les contenus des sous-titres et de la piste audio (y compris les bruitages et autres informations sonores) sont identiques ou sont une traduction fidèle</li>\n</ul>\n<ul>\n<li>Le contraste du texte sur le fond est suffisant et la police utilisée est lisible,</li>\n</ul>\n<ul>\n<li>Le découpage grammatical est pertinent,</li>\n</ul>\n<ul>\n<li>La vitesse d’affichage est adaptée.</li>\n</ul>\n<ul>\n<li>Le positionnement des sous-titres ne masque aucune information importante contenue dans la vidéo</li>\n</ul>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>H35</li>\n<li>H46</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.9",
+					"title": "<p>Pour chaque fonctionnalité qui transmet, convertit ou enregistre un média temporel synchronisé pré-enregistré qui possède une piste de sous-titres, à l’issue du processus, les sous-titres sont correctement conservés</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.9.1",
+							"title": "<p>Pour chaque fonctionnalité qui transmet, convertit ou enregistre un média temporel synchronisé pré-enregistré qui possède une piste de sous-titres synchronisés, à l’issue du processus, les sous-titres respectent-ils ces conditions ?</p>\n<ul>\n<li>Les sous-titres sont présents.</li>\n<li>Les sous-titres peuvent être affichés.</li>\n<li>Les sous-titres sont correctement synchronisés.</li>\n<li>Les caractéristiques essentielles des sous-titres sont conservées.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>H46</li>\n<li>F30</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.10",
+					"title": "<p>Pour chaque média temporel synchronisé ayant des sous-titres et en présence d’une fonctionnalité permettant de modifier l'apparence des sous-titres, la personne utilisatrice peut contrôler la présentation de ceux-ci selon ses besoins individuels</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.10.1",
+							"title": "<p>Pour chaque média temporel synchronisé ayant des sous-titres et en présence d’une fonctionnalité permettant de modifier leur présentation, celle-ci vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>Les paramètres système de présentation des sous-titres définis par la personne utilisatrice s’appliquent aux sous-titres.</li>\n<li>La fonctionnalité de modification de l'apparence des sous-titres permet de choisir à minima la couleur et l'opacité de l'arrière-plan, la couleur du texte, la police de caractère, la taille de caractère et la couleur du contour des caractères</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.2 (A) Audio Control</li>\n</ul>",
+							"techniques": "<ul>\n<li>G60</li>\n<li>G170</li>\n<li>G171</li>\n<li>F23</li>\n<li>F93</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.11",
+					"title": "<p>Si le média temporel synchronisé pré-enregistré possède une piste audio dédiée à la traduction des sous-titres, la vocalisation est activable et contrôlable</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.11.1",
+							"title": "<p>Chaque média temporel synchronisé pré-enregistré ayant des sous titres de traduction vérifie-t-il l’une de ces conditions ?</p>\n<ul>\n<li>La personne utilisatrice peut activer et désactiver une piste audio qui permet de vocaliser les sous-titres de traduction.</li>\n<li>Les sous-titres de traduction peuvent être vocalisés par les technologies d’assistance.</li>\n<li>Il existe une version alternative contenant une vocalisation de l’ensemble des sous-titres de traduction, accessible via un lien ou bouton adjacent.</li>\n<li>Une fonctionnalité est disponible qui permet de vocaliser les sous-titres de traduction.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>L’expression « sous-titres de traduction » couvre également le cas des propos peu compréhensibles dans la même langue (marmonnements, difficulté d’élocution, accent prononcé…).</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.1.1 (A) Keyboard</li>\n<li>2.1.2 (A) No Keyboard Trap</li>\n</ul>",
+							"techniques": "<ul>\n<li>G4</li>\n<li>G90</li>\n<li>G202</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.12",
+					"title": "<p>Chaque média temporel pré-enregistré synchronisé a, si nécessaire, une audiodescription synchronisée (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.12.1",
+							"title": "<p>Chaque média temporel synchronisé pré-enregistré vérifie-t-il, si nécessaire, une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Il existe une audiodescription synchronisée ;</li>\n<li>Il existe une version alternative avec une audiodescription synchronisée.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.1.1 (A) Keyboard</li>\n<li>2.1.2 (A) No Keyboard Trap</li>\n</ul>",
+							"techniques": "<ul>\n<li>G4</li>\n<li>G90</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.13",
+					"title": "<p>Chaque audiodescription synchronisée d’un média temporel pré-enregistré synchronisé est pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "4.13.1",
+							"title": "<p>Pour chaque média temporel pré-enregistré synchronisé ayant une audiodescription synchronisée, celle-ci est-elle pertinente ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>4.1.2 (A) Name, role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>G10</li>\n<li>G135</li>\n<li>F15</li>\n<li>F54</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "4.14",
+					"title": "<p>Pour chaque fonctionnalité qui transmet, convertit ou enregistre un média temporel synchronisé pré-enregistré avec une audiodescription synchronisée, à l’issue du processus, l’audiodescription est correctement conservée</p>\n",
+					"tests": [
+						{
+							"id": "4.14.1",
+							"title": "<p>Pour chaque fonctionnalité qui transmet, convertit ou enregistre un média temporel pré-enregistré avec une audiodescription synchronisée, à l’issue du processus l’audiodescription respecte-t-elle ces conditions ?</p>\n<ul>\n<li>L’audiodescription est présente.</li>\n<li>L’audiodescription peut être activée.</li>\n<li>L’audiodescription est correctement synchronisée.</li>\n<li>Les caractéristiques essentielles dde l’audiodescription sont conservées.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Si un dispositif braille est connecté, une option d’affichage des sous-titres sur le dispositif braille est proposée.</p>"
+				},
+				{
+					"id": "4.15",
+					"title": "<p>Chaque média non temporel a, si nécessaire, une alternative (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "4.15.1",
+							"title": "<p>Chaque média non temporel vérifie-t-il, si nécessaire, une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Un lien ou un bouton adjacent, clairement identifiable, permet d’accéder à une page contenant une alternative.</li>\n<li>Un lien ou un bouton adjacent, clairement identifiable, permet d’accéder à une alternative dans la page.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.15.2",
+							"title": "<p>Chaque média non temporel associé à une alternative vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>La page référencée par le lien ou bouton adjacent est accessible ;</li>\n<li>L’alternative dans la page, référencée par le lien ou bouton adjacent, est accessible.</li>\n</ul>\n"
+						}
+					]
+				},
+				{
+					"id": "4.16",
+					"title": "<p>Pour chaque média non temporel ayant une alternative, cette alternative est pertinente</p>\n",
+					"tests": [
+						{
+							"id": "4.16.1",
+							"title": "<p>Pour chaque média non temporel ayant une alternative, cette alternative permet-elle d’accéder au même contenu et à des fonctionnalités similaires ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "4.17",
+					"title": "<p>La consultation de chaque média non temporel est contrôlable par le clavier et tout dispositif de pointage</p>\n",
+					"tests": [
+						{
+							"id": "4.17.1",
+							"title": "<p>Pour chaque média non temporel, chaque fonctionnalité vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La fonctionnalité est atteignable par le clavier et tout dispositif de pointage ;</li>\n<li>Une fonctionnalité atteignable par le clavier et tout dispositif de pointage permettant de réaliser la même action est présente dans la page.</li>\n</ul>\n"
+						},
+						{
+							"id": "4.17.2",
+							"title": "<p>Pour chaque média non temporel, chaque fonctionnalité vérifie-t-elle une de ces conditions</p>\n<ul>\n<li>La fonctionnalité est activable par le clavier et tout dispositif de pointage ;</li>\n<li>Une fonctionnalité activable par le clavier et tout dispositif de pointage permettant de réaliser la même action est présente dans la page.</li>\n</ul>\n"
+						}
+					]
+				},
+				{
+					"id": "4.18",
+					"title": "<p>Chaque média temporel ou non temporel purement décoratif est ignoré par les technologies d'assistance</p>\n",
+					"tests": [
+						{
+							"id": "4.18.1",
+							"title": "<p>Chaque média temporel ou non temporel purement décoratif est-il masqué aux technologies d'assistance ?</p>\n<ul>\n<li>La balise corespondante possède un attribut WAI-ARIA aria-hidden=\"\"true\"\"</li>\n<li>La balise corespondante possède un role=\"\"presentation\"\" ou un role=\"\"none\"\" et est dépourvue des attributs title, aria-label et aria-labelledby</li>\n</ul>\n"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "5",
+			"title": "5. Tableaux",
+			"criteria": [
+				{
+					"id": "5.1",
+					"title": "<p>Chaque tableau de données complexe a un résumé</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.1.1",
+							"title": "<p>Pour chaque tableau de données complexe, une de ces conditions est-elle respectée?</p>\n<ul>\n<li>en HTML5, le résumé est inséré dans la balise <code>&lt;caption&gt;</code>.</li>\n<li>en HTML4, le résumé est inséré via un attribut summary sur la balise <code>&lt;table&gt;</code>.</li>\n<li>pour une balise avec l’attribut WAI-ARIA role=\"table\", le résumé est fourni au moyen d’un attribut aria-describedby</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>La spécification HTML propose plusieurs méthodes pour lier un résumé à un tableau (tableau lié à un passage de texte avec l’attribut aria-describedby, tableau groupé dans un élément <code>&lt;figure&gt;</code> avec un résumé présent dans un élément <code>&lt;figcaption&gt;</code> ou un élément <code>&lt;p&gt;</code>, résumé présent dans un élément <code>&lt;details&gt;</code> contenu dans l’élément <code>&lt;caption&gt;</code>). Ces méthodes n’ont pas un support suffisant pour être utilisées actuellement.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>H73</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "5.2",
+					"title": "<p>Le résumé de chaque tableau de données complexe est pertinent</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.2.1",
+							"title": "<p>Le résumé de chaque tableau de données complexe est-il pertinent ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>H73</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "5.3",
+					"title": "<p>Chaque titre de tableau de données est associé au tableau</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.3.1",
+							"title": "<p>Chaque titre de tableau de données est-il associé au tableau ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.2 (A) Meaningful Sequence</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>F49</li>\n<li>ARIA4</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "5.4",
+					"title": "<p>Chaque titre de tableau de données est pertinent</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.4.1",
+							"title": "<p>Le titre du tableau permet-il d’identifier le contenu du tableau de données de manière claire et concise ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>H39</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "5.5",
+					"title": "<p>Chaque en-tête de ligne ou de colonne d'un tableau de données est correctement déclaré</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.5.1",
+							"title": "<p>Pour chaque tableau de données, chaque en-tête de colonne s’appliquant à la totalité de la colonne vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>L’en-tête de colonnes est structuré au moyen d’une balise <code>&lt;th&gt;</code> ;</li>\n<li>L’en-tête de colonnes est structuré au moyen d’une balise pourvue d’un attribut WAI-ARIA role=\"columnheader\".</li>\n</ul>\n"
+						},
+						{
+							"id": "5.5.2",
+							"title": "<p>Pour chaque tableau de données, chaque en-tête de ligne s’appliquant à la totalité de la ligne vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>L’en-tête de lignes est structuré au moyen d’une balise <code>&lt;th&gt;</code> ;</li>\n<li>L’en-tête de lignes est structuré au moyen d’une balise pourvue d’un attribut WAI-ARIA role=\"rowheader\".</li>\n</ul>\n"
+						},
+						{
+							"id": "5.5.3",
+							"title": "<p>Pour chaque tableau de données, chaque en-tête ne s’appliquant pas à la totalité de la ligne ou de la colonne est-il structuré au moyen d’une balise <code>&lt;th&gt;</code> ?</p>\n"
+						},
+						{
+							"id": "5.5.4",
+							"title": "<p>Pour chaque tableau de données, chaque cellule associée à plusieurs en-têtes est structurée au moyen d’une balise <code>&lt;td&gt;</code> ou <code>&lt;th&gt;</code> ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>H39</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "5.6",
+					"title": "<p>Chaque cellule d'un tableau de données est correctement reliée à ses en-têtes de ligne ou de colonne (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.6.1",
+							"title": "<p>Pour chaque contenu de balise <code>&lt;th&gt;</code> s’appliquant à la totalité de la ligne ou de la colonne, la balise <code>&lt;th&gt;</code> respecte une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut id unique ;</li>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut scope ;</li>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut WAI-ARIA role=\"rowheader\" ou role=\"columnheader\".</li>\n</ul>\n"
+						},
+						{
+							"id": "5.6.2",
+							"title": "<p>Pour chaque contenu de balise <code>&lt;th&gt;</code> s’appliquant à la totalité de la ligne ou de la colonne et possédant un attribut scope, la balise <code>&lt;th&gt;</code> vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut scope avec la valeur row pour les en-têtes de ligne ;</li>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut scope avec la valeur col pour les en-têtes de colonne.</li>\n</ul>\n"
+						},
+						{
+							"id": "5.6.3",
+							"title": "<p>Pour chaque contenu de balise <code>&lt;th&gt;</code> ne s’appliquant pas à la totalité de la ligne ou de la colonne, la balise <code>&lt;th&gt;</code> vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;th&gt;</code> ne possède pas d’attribut scope ;</li>\n<li>La balise <code>&lt;th&gt;</code> ne possède pas d’attribut WAI-ARIA role=\"rowheader\" ou role=\"columnheader\".</li>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut id unique.</li>\n</ul>\n"
+						},
+						{
+							"id": "5.6.4",
+							"title": "<p>Pour chaque contenu de balise <code>&lt;td&gt;</code> ou <code>&lt;th&gt;</code> associée à un ou plusieurs en-têtes possédant un attribut id, la balise vérifie-t-elle ces conditions ?</p>\n<ul>\n<li>La balise possède un attribut headers ;</li>\n<li>L’attribut headers possède la liste des valeurs d’attribut id des en-têtes associés.</li>\n</ul>\n"
+						},
+						{
+							"id": "5.6.5",
+							"title": "<p>Pour chaque balise pourvue d’un attribut WAI-ARIA role=\"rowheader\" ou role=\"columnheader\" dont le contenu s’applique à la totalité de la ligne ou de la colonne, la balise vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise possède un attribut WAI-ARIA role=\"rowheader\" pour les en-têtes de ligne ;</li>\n<li>La balise possède un attribut WAI-ARIA role=\"columnheader\" pour les en-têtes de colonne.</li>\n</ul>\n"
+						},
+						{
+							"id": "5.6.6",
+							"title": "<p>Pour chaque contenu de balise <code>&lt;th&gt;</code> s’appliquant à un groupe de colonnes ou de lignes et possédant un attribut scope, la balise <code>&lt;th&gt;</code> vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut scope avec la valeur rowgroup pour les groupes d’en-têtes de ligne.</li>\n<li>La balise <code>&lt;th&gt;</code> possède un attribut scope avec la valeur colgroup pour les groupes d’en-têtes de colonne.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Le tableau de données peut être réalisé par un role=\"grid\"</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>H51</li>\n<li>F91</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "5.7",
+					"title": "<p>Le contenu linéarisé de chaque tableau de mise en forme reste compréhensible</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.7.1",
+							"title": "<p>Chaque tableau de mise en forme vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le contenu linéarisé reste compréhensible ;</li>\n<li>La balise <code>&lt;table&gt;</code> possède un attribut role=\"presentation\".</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>H43</li>\n<li>H63</li>\n<li>F90</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "5.8",
+					"title": "<p>Chaque tableau de mise en forme ne doit pas utiliser d’éléments propres aux tableaux de données</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "5.8.1",
+							"title": "<p>Chaque tableau de mise en forme (balise <code>&lt;table&gt;</code>) vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le tableau de mise en forme (balise <code>&lt;table&gt;</code>) ne contient pas de balises <code>&lt;caption&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tfoot&gt;</code> ou de balises ayant un attribut WAI-ARIA role=\"rowheader\", role=\"columnheader\" ;</li>\n<li>Les cellules du tableau de mise en forme (balises <code>&lt;td&gt;</code>) ne possèdent pas d’attributs scope, headers et axis.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>F46</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "6",
+			"title": "6. Liens",
+			"criteria": [
+				{
+					"id": "6.1",
+					"title": "<p>Chaque lien a un nom accessible</p>\n",
+					"tests": [
+						{
+							"id": "6.1.1",
+							"title": "<p>Chaque lien a-t-il un nom accessible ?</p>\n"
+						},
+						{
+							"id": "6.1.2",
+							"title": "<p>Chaque lien a-t-il un intitulé visible ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "6.2",
+					"title": "<p>Chaque lien est explicite</p>\n",
+					"tests": [
+						{
+							"id": "6.2.1",
+							"title": "<p>Chaque lien texte vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le nom accessible permet d’en comprendre la fonction et la destination.</li>\n<li>Le nom accessible additionné au contexte du lien permet d’en comprendre la fonction et la destination.</li>\n</ul>\n"
+						},
+						{
+							"id": "6.2.2",
+							"title": "<p>Chaque lien image vérife-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le nom accessible permet d’en comprendre la fonction et la destination.</li>\n<li>Le nom accessible additionné au contexte du lien permet d’en comprendre la fonction et la destination.</li>\n</ul>\n"
+						},
+						{
+							"id": "6.2.3",
+							"title": "<p>Chaque lien composite vérife-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le nom accessible permet d’en comprendre la fonction et la destination.</li>\n<li>Le nom accessible additionné au contexte du lien permet d’en comprendre la fonction et la destination.</li>\n</ul>\n"
+						},
+						{
+							"id": "6.2.4",
+							"title": "<p>Chaque lien SVG vérife-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le nom accessible permet d’en comprendre la fonction et la destination.</li>\n<li>Le nom accessible additionné au contexte du lien permet d’en comprendre la fonction et la destination.</li>\n</ul>\n"
+						},
+						{
+							"id": "6.2.5",
+							"title": "<p>Pour chaque lien ayant un intitulé visible, le nom accessible du lien contient-il au moins l’intitulé visible (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "6.2.6",
+							"title": "<p>Chaque lien identique a-t-il les mêmes fonction et destination (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Lorsque l’intitulé visible est complété par une autre expression dans le nom accessible :</p>\n<p>WCAG insiste sur le placement de l’intitulé visible au début du nom accessible sans toutefois réserver l’exclusivité de cet emplacement ;</p>\n<p>WCAG considère comme un cas d’échec une correspondance non exacte de la chaîne de caractères de l’intitulé visible au sein du nom accessible.</p>\n<p>Par exemple, si l’on considère l’intitulé visible « Commander maintenant » complété dans le nom accessible par l’expression « produit X», on peut avoir les différents cas suivants :</p>\n<p>« Commander maintenant produit X » est valide (bonne pratique) ;</p>\n<p>« Produit X : commander maintenant » est valide ;</p>\n<p>« Commander produit X maintenant » est non valide.</p>\n<p>Note importante : il est rappelé que l’utilisation de deux liens adjacents (lien image et lien texte) et identiques constitue une gêne importante pour l’utilisateur. Même si cela ne constitue pas une non-conformité, cet usage devrait être évité. Une manière de traiter ce type de liens est d’inclure l’image dans le lien texte de façon à constituer un lien composite, ce qui évitera la redondance.</p>"
+				}
+			]
+		},
+		{
+			"id": "7",
+			"title": "7. Scripts et composants d’interfaces",
+			"criteria": [
+				{
+					"id": "7.1",
+					"title": "<p>Chaque composant d’interface est, si nécessaire, compatible avec les technologies d’assistance (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "7.1.1",
+							"title": "<p>Chaque composant d’interface vérifie-t-il, si nécessaire, une de ces conditions ?</p>\n<ul>\n<li>Le nom, le rôle, la valeur, le paramétrage et les changements d’états sont accessibles aux technologies d’assistance via une API d’accessibilité.</li>\n<li>Un composant d’interface conforme permettant d’accéder aux mêmes fonctionnalités est présent dans la page.</li>\n<li>Une alternative conforme permet d’accéder aux mêmes fonctionnalités.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.1.2",
+							"title": "<p>Chaque composant d’interface respecte-t-il une de ces conditions?</p>\n<ul>\n<li>Le composant d’interface est correctement restitué par les technologies d’assistance.</li>\n<li>Une alternative conforme permet d’accéder aux mêmes fonctionnalités.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.1.3",
+							"title": "<p>Chaque composant d’interface ou son alternative vérifie-t-il ces conditions (hors cas particuliers)?</p>\n<ul>\n<li>Le composant possède un nom pertinent ;</li>\n<li>Le nom accessible du composant contient au moins l’intitulé visible ;</li>\n<li>Le composant possède un rôle pertinent ;</li>\n<li>Le composant possède une valeur pertinente ;</li>\n<li>Le composant possède un état pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.1.4",
+							"title": "<p>Chaque composant qui possède une alternative compatible avec les technologies d’assistance, vérifie-t-il une de ces conditions :</p>\n<ul>\n<li>L’alternative est adjacente au composant ;</li>\n<li>L’alternative est accessible via un lien ou bouton adjacent ;</li>\n<li>Un mécanisme permet de remplacer le composant par son alternative.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Le critère 7.1 implémente la notion de « compatible avec les technologies d’assistance » telle que définie par les WCAG, ainsi que le recours à WAI-ARIA pour rendre un composant ou une fonctionnalité accessible. Le bon usage de WAI-ARIA est vérifié via les tests 7.1.1, 7.1.2, 7.1.3.</p>\n<p>Note importante : dans un environnement HTML5, beaucoup de composants peuvent nécessiter JavaScript pour fonctionner ; en conséquence la fourniture d’une alternative à un composant JavaScript qui ne pourrait pas être rendu accessible devra bénéficier d’une méthode spécifique au composant en cause, permettant de le remplacer par une alternative accessible (et de le réactiver). Cela signifie que la désactivation de JavaScript pour l’ensemble de la page ne sera pas acceptée comme une méthode valable, à moins qu’elle ne remette pas en cause l’utilisation des autres composants.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.5.3 (A) Label in Name</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>G10</li>\n<li>G135</li>\n<li>G136</li>\n<li>F15</li>\n<li>F19</li>\n<li>F20</li>\n<li>F42</li>\n<li>F59</li>\n<li>F79</li>\n<li>ARIA4</li>\n<li>ARIA5</li>\n<li>ARIA18</li>\n<li>ARIA19</li>\n<li>SCR21</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "7.2",
+					"title": "<p>Pour chaque script ayant une alternative, cette alternative est pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "7.2.1",
+							"title": "<p>Chaque script débutant par la balise <code>&lt;script&gt;</code> et ayant une alternative vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>L’alternative entre <code>&lt;noscript&gt;</code> et <code>&lt;/noscript&gt;</code> permet d’accéder à des contenus et des fonctionnalités similaires ;</li>\n<li>La page affichée, lorsque JavaScript est désactivé, permet d’accéder à des contenus et des fonctionnalités similaires ;</li>\n<li>La page alternative permet d’accéder à des contenus et des fonctionnalités similaires ;</li>\n<li>Le langage de script côté serveur permet d’accéder à des contenus et des fonctionnalités similaires ;</li>\n<li>L’alternative présente dans la page permet d’accéder à des contenus et des fonctionnalités similaires.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.2.2",
+							"title": "<p>Chaque élément non textuel mis à jour par un script (dans la page, ou dans un cadre) et ayant une alternative vérifie-t-il ces conditions ?</p>\n<ul>\n<li>L’alternative de l’élément non textuel est mise à jour ;</li>\n<li>L’alternative mise à jour est pertinente.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>G136</li>\n<li>F19</li>\n<li>F20</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "7.3",
+					"title": "<p>Chaque composant d’interface est atteignable et contrôlable par le clavier et tout dispositif de pointage (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "7.3.1",
+							"title": "<p>Chaque élément possédant un gestionnaire d’événement contrôlé par un script vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>L’élément est accessible par le clavier et tout dispositif de pointage ;</li>\n<li>Un élément accessible par le clavier et tout dispositif de pointage permettant de réaliser la même action est présent dans la page.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.3.2",
+							"title": "<p>Un script ne doit pas supprimer le focus d’un élément qui le reçoit. Cette règle est-elle respectée (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "7.3.3",
+							"title": "<p>Les contenus additionnels apparaissant au survol d’un composant d’interface via les styles CSS respectent-ils si nécessaire une de ces conditions ?</p>\n<ul>\n<li>Les contenus additionnels apparaissent également à l’activation du composant via le clavier et tout dispositif de pointage ;</li>\n<li>Les contenus additionnels apparaissent également à la prise de focus du composant ;</li>\n<li>Les contenus additionnels apparaissent également par le biais de l’activation ou de la prise de focus d’un autre composant.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.3.4",
+							"title": "<p>Les contenus additionnels apparaissant au focus d’un composant d’interface via les styles CSS respectent-ils si nécessaire une de ces conditions?</p>\n<ul>\n<li>Les contenus additionnels apparaissent également à l’activation du composant via le clavier et tout dispositif de pointage ;</li>\n<li>Les contenus additionnels apparaissent également au survol du composant ;</li>\n<li>Les contenus additionnels apparaissent également par le biais de l’activation ou du survol d’un autre composant.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.3.5",
+							"title": "<p>Les contenus additionnels apparaissant au survol, à la prise de focus ou à l’activation d’un composant d’interface sont-ils si nécessaire atteignables au clavier ?</p>\n"
+						},
+						{
+							"id": "7.3.6",
+							"title": "<p>Chaque contenu additionnel devenant visible à la prise de focus ou au survol d’un composant d’interface peut-il être masqué par une action de l’utilisateur sans déplacer le focus ou le pointeur de la souris (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "7.3.7",
+							"title": "<p>Chaque contenu additionnel qui apparait au survol d’un composant d’interface peut-il être survolé par le pointeur de la souris sans disparaître (hors cas particuliers)</p>\n"
+						},
+						{
+							"id": "7.3.8",
+							"title": "<p>Chaque contenu additionnel qui apparaît à la prise de focus ou au survol d’un composant d’interface vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le contenu additionnel reste visible jusqu’à ce que l’utilisateur retire le pointeur souris ou le focus du contenu additionnel et du composant d’interface ayant déclenché son apparition ;</li>\n<li>Le contenu additionnel reste visible jusqu’à ce que l’utilisateur déclenche une action masquant ce contenu sans déplacer le focus ou le pointeur de la souris du composant d’interface ayant déclenché son apparition ;</li>\n<li>Le contenu additionnel reste visible jusqu’à ce qu’il ne soit plus valide.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Le test 7.3.5 adresse les situations où un contenu additionnel contient des composants d’interface avec lesquels il doit être possible d’interagir au clavier. Par exemple, une infobulle personnalisée qui propose un lien dans son contenu.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>2.1.1 (A) Keyboard</li>\n<li>2.4.7 (AA) Focus Visible</li>\n</ul>",
+							"techniques": "<ul>\n<li>G90</li>\n<li>G202</li>\n<li>F42</li>\n<li>F54</li>\n<li>F55</li>\n<li>SCR2</li>\n<li>SCR20</li>\n<li>SCR29</li>\n<li>SCR35</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "7.4",
+					"title": "<p>La personne utilisatrice est avertie ou a le contrôle de chaque changement de contexte</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "7.4.1",
+							"title": "<p>Chaque script qui initie un changement de contexte vérifie-t-il une de ces conditions?</p>\n<ul>\n<li>La personne utilisatrice est avertie par un texte visible de l’action du script et du type de changement avant son déclenchement.</li>\n<li>Le changement de contexte est initié par un bouton (input de type submit, button ou image ou balise <code>&lt;button&gt;</code>) explicite.</li>\n<li>Le changement de contexte est initié par un lien explicite.</li>\n</ul>\n"
+						},
+						{
+							"id": "7.4.2",
+							"title": "<p>La prise de focus d'un élément ne doit pas déclencher de changement de contexte. Cette règle est-elle respectée ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>L'attribut title n'est pas un moyen conforme d'afficher un texte d'avertissement de changement de contexte.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.2.1 (A) On Focus</li>\n<li>3.2.2 (A) On Input</li>\n</ul>",
+							"techniques": "<ul>\n<li>G13</li>\n<li>G76</li>\n<li>G80</li>\n<li>G107</li>\n<li>H32</li>\n<li>H84</li>\n<li>F9</li>\n<li>F22</li>\n<li>F36</li>\n<li>F37</li>\n<li>F41</li>\n<li>SCR19</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "7.5",
+					"title": "<p>Les messages d'état sont correctement restitués par les technologies d’assistance</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "7.5.1",
+							"title": "<p>Chaque message d'état qui informe de la réussite, du résultat d’une action ou bien de l’état d’une application utilise-t-il l’attribut WAI-ARIA role=\"status\" ?</p>\n"
+						},
+						{
+							"id": "7.5.2",
+							"title": "<p>Chaque message d'état qui présente une suggestion, ou avertit de l’existence d’une erreur utilise-t-il l’attribut WAI-ARIA role=\"alert\"?</p>\n"
+						},
+						{
+							"id": "7.5.3",
+							"title": "<p>Chaque message d'état qui indique la progression d’un processus utilise-t-il l’un des attributs WAI-ARIA role=\"log\", role=\"progressbar\" ou role=\"status\" ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Les rôles WAI-ARIA log, status et alert ont implicitement une valeur d’attribut WAI-ARIA aria-live et aria-atomic. On pourra donc considérer (conformément à la spécification WAI-ARIA 1.1) que :</p>\n<ul>\n<li>Un attribut WAI-ARIA aria-live=\"polite\" associé à un message de statut peut valoir pour un rôle WAI-ARIA log ;</li>\n</ul>\n<ul>\n<li>Un attribut WAI-ARIA aria-live=\"polite\" et un attribut WAI-ARIA aria-atomic=\"true\" associés à un message de statut peuvent valoir pour un rôle WAI-ARIA status ;</li>\n</ul>\n<ul>\n<li>Un attribut WAI-ARIA aria-live=\"assertive\" et un attribut WAI-ARIA aria-atomic=\"true\" associés à un message de statut peuvent valoir pour un rôle WAI-ARIA alert.</li>\n</ul>\n<p>C’est sous réserve que la nature du message d'état satisfasse bien à la correspondance implicitement établie. Dans le cas d’un message d'état indiquant la progression d’un processus et matérialisé graphiquement par une barre de progression, un rôle WAI-ARIA progressbar explicite est nécessaire.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>4.1.3 (AA) Status Messages</li>\n</ul>",
+							"techniques": "<ul>\n<li>ARIA19</li>\n<li>ARIA22</li>\n<li>ARIA23</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "8",
+			"title": "8. Éléments obligatoires",
+			"criteria": [
+				{
+					"id": "8.1",
+					"title": "<p>La langue par défaut est définie</p>\n",
+					"tests": [
+						{
+							"id": "8.1.1",
+							"title": "<p>L’indication de langue par défaut vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>L’indication de la langue de la page (attribut lang et/ou xml:lang) est donnée pour l’élément html.</li>\n<li>L’indication de la langue de la page (attribut lang et/ou xml:lang) est donnée sur chaque élément de texte ou sur l’un des éléments parents.</li>\n</ul>\n"
+						}
+					]
+				},
+				{
+					"id": "8.2",
+					"title": "<p>La langue définie par défaut est pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "8.2.1",
+							"title": "<p>Lorsqu'une langue par défaut est definie, le code de langue vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le code de langue est valide.</li>\n<li>Le code de langue est pertinent.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "8.3",
+					"title": "<p>Chaque changement de langue est indiqué (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "8.3.1",
+							"title": "<p>Chaque texte écrit dans une langue différente de la langue par défaut vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>L’indication de langue est donnée sur l’élément contenant le texte (attribut lang et/ou xml:lang).</li>\n<li>L’indication de langue est donnée sur un des éléments parents (attribut lang et/ou xml:lang)</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.1.1 (A) Language of Page</li>\n</ul>",
+							"techniques": "<ul>\n<li>H57</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "8.4",
+					"title": "<p>Chaque changement de langue est pertinent</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "8.4.1",
+							"title": "<p>Le code de langue de chaque changement de langue vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le code de langue est valide.</li>\n<li>Le code de langue est pertinent.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.1.1 (A) Language of Page</li>\n</ul>",
+							"techniques": "<ul>\n<li>H57</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "8.5",
+					"title": "<p>Le document a un titre</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "8.5.1",
+							"title": "<p>Chaque document a-t-il un titre de page (balise <code>&lt;title&gt;</code>) ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.4.2 (A) Page Titled</li>\n</ul>",
+							"techniques": "<ul>\n<li>G88</li>\n<li>G127</li>\n<li>H25</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "8.6",
+					"title": "<p>Le titre du document est pertinent</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "8.6.1",
+							"title": "<p>Pour chaque document ayant un titre de page (balise <code>&lt;title&gt;</code>), le contenu de cette balise est-il pertinent ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.4.2 (A) Page Titled</li>\n</ul>",
+							"techniques": "<ul>\n<li>G88</li>\n<li>G127</li>\n<li>H25</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "8.7",
+					"title": "<p>Les changements du sens de lecture sont signalés</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "8.7.1",
+							"title": "<p>Chaque texte dont le sens de lecture est différent du sens de lecture par défaut est-il contenu dans une balise possédant un attribut dir ?</p>\n"
+						},
+						{
+							"id": "8.7.2",
+							"title": "<p>Chaque changement du sens de lecture (attribut dir) vérifie-t-il ces conditions ?</p>\n<ul>\n<li>La valeur de l’attribut dir est conforme (rtl ou ltr)</li>\n<li>La valeur de l’attribut dir est pertinente.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.1.2 (AA) Language of Parts</li>\n</ul>",
+							"techniques": "<ul>\n<li>H58</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "9",
+			"title": "9. Structuration de l’information",
+			"criteria": [
+				{
+					"id": "9.1",
+					"title": "<p>L’information est structurée par l’utilisation appropriée de titres</p>\n",
+					"tests": [
+						{
+							"id": "9.1.1",
+							"title": "<p>Chaque passage de texte constituant un titre est-il structuré à l’aide d’une balise <code>&lt;hx&gt;</code> ou d’une balise possédant un attribut WAI-ARIA role=\"heading\" associé à un attribut WAI-ARIA aria-level ?</p>\n"
+						},
+						{
+							"id": "9.1.2",
+							"title": "<p>Le contenu de chaque titre (balise <code>&lt;hx&gt;</code> ou balise possédant un attribut WAI-ARIA role=\"heading\" associé à un attribut WAI-ARIA aria-level) est-il pertinent ?</p>\n"
+						},
+						{
+							"id": "9.1.3",
+							"title": "<p>La hiérarchie entre les titres (balise <code>&lt;hx&gt;</code> ou balise possédant un attribut WAI-ARIA role=\"heading\" associé à un attribut WAI-ARIA aria-level) est-elle pertinente ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>2.4.1 (A) Bypass Blocks</li>\n<li>2.4.6 (AA) Headings and Labels</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>G115</li>\n<li>G130</li>\n<li>H42</li>\n<li>G141</li>\n<li>ARIA4</li>\n<li>ARIA12</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "9.2",
+					"title": "<p>La structure du document est cohérente (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "9.2.1",
+							"title": "<p>Les zones principales, si elles existent, de la page constituant la structure du document vérifient-elles ces conditions ?</p>\n<ul>\n<li>L’élément contenant la zone d’en-tête de la page a un rôle calculé de banner.</li>\n<li>Les éléments contenant les zones de navigation ont un rôle calculé de navigation, liste ou région.</li>\n<li>L’élément contenant la zone de moteur de recherche a un rôle calculé de search.</li>\n<li>L’élément contenant la zone de contenu principal a un rôle calculé de main.</li>\n<li>L’élément contenant la zone de pied de page a un rôle calculé de contentinfo.</li>\n</ul>\n"
+						},
+						{
+							"id": "9.2.2",
+							"title": "<p>La structure du document vérifie-t-elle ces conditions?</p>\n<ul>\n<li>La structure du document utilise un seul élément visible avec le rôle calculé de main.</li>\n<li>La structure du document utilise un seul élément visible avec le rôle calculé de banner.</li>\n<li>La structure du document utilise un seul élément visible avec le rôle calculé de contentinfo.</li>\n</ul>\n"
+						},
+						{
+							"id": "9.2.3",
+							"title": "<p>Chaque élément <code>&lt;header&gt;</code> n'a pas d'attribut WAI-ARIA role=\"banner\" s’il est imbriqué dans un élément ayant un rôle calculé article, complementary, main, navigation ou section, cete règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "9.2.4",
+							"title": "<p>Chaque élément <code>&lt;footer&gt;</code> n'a pas d'attribut WAI-ARIA role=\"contentinfo\" s’il est imbriqué dans un élément ayant un rôle calculé article, complementary, main, navigation ou section, cette règle est-elle respectée ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>G115</li>\n<li>ARIA11</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "9.3",
+					"title": "<p>Chaque liste est correctement structurée</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "9.3.1",
+							"title": "<p>Les informations regroupées visuellement sous forme de liste non ordonnée vérifient-elles une de ces conditions ?</p>\n<ul>\n<li>La liste utilise les balises HTML <code>&lt;ul&gt;</code> et <code>&lt;li&gt;</code>.</li>\n<li>La liste utilise les attributs WAI-ARIA role=\"list\" et role=\"listitem\".</li>\n</ul>\n"
+						},
+						{
+							"id": "9.3.2",
+							"title": "<p>Les informations regroupées visuellement sous forme de liste ordonnée vérifient-elles une de ces conditions ?</p>\n<ul>\n<li>La liste utilise les balises HTML <code>&lt;ol&gt;</code> et <code>&lt;li&gt;</code>.</li>\n<li>La liste utilise les attributs WAI-ARIA role=\"list\" et role=\"listitem\".</li>\n</ul>\n"
+						},
+						{
+							"id": "9.3.3",
+							"title": "<p>Les informations regroupées sous forme de liste de description utilisent-elles les balises <code>&lt;dl&gt;</code> et <code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Les attributs WAI-ARIA role=\"list\" et role=\"listitem\" peuvent nécessiter l’utilisation des attributs WAI-ARIA aria-setsize et aria-posinset dans le cas où l’ensemble de la liste n’est pas disponible via le DOM généré au moment de la consultation.</p>\n<p>Les attributs WAI-ARIA role=\"tree\", role=\"tablist\", role=\"menu\", role=\"combobox\" et role=\"listbox\" ne sont pas équivalents à une liste HTML <code>&lt;ul&gt;</code> ou <code>&lt;ol&gt;</code>.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>G115</li>\n<li>G153</li>\n<li>H40</li>\n<li>H48</li>\n<li>F2</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "9.4",
+					"title": "<p>Chaque citation est correctement indiquée</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "9.4.1",
+							"title": "<p>Chaque citation courte utilise-t-elle une balise <code>&lt;q&gt;</code> ?</p>\n"
+						},
+						{
+							"id": "9.4.2",
+							"title": "<p>Chaque bloc de citation utilise-t-elle une balise <code>&lt;blockquote&gt;</code> ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>G115</li>\n<li>H49</li>\n<li>F2</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "9.5",
+					"title": "<p>Les balises ne sont pas utilisées uniquement à des fins de présentation</p>\n",
+					"tests": [
+						{
+							"id": "9.5.1",
+							"title": "<p>Les balises (à l’exception de <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code> et <code>&lt;table&gt;</code>) ne doivent pas être utilisées uniquement à des fins de présentation, cette règle est-elle respectée ?</p>\n"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "10",
+			"title": "10. Présentation de l’information",
+			"criteria": [
+				{
+					"id": "10.1",
+					"title": "<p>Les feuilles de styles sont utilisées pour contrôler la présentation de l’information</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "10.1.1",
+							"title": "<p>Le code source généré des pages est il structuré sans aucune balise servant à la présentation ?</p>\n"
+						},
+						{
+							"id": "10.1.2",
+							"title": "<p>Les attributs servant à la présentation de l’information ne doivent pas être présents dans le code source généré des pages. Cette règle est-elle respectée ?</p>\n"
+						},
+						{
+							"id": "10.1.3",
+							"title": "<p>L’utilisation des espaces vérifie-t-elle ces conditions :</p>\n<ul>\n<li>Les espaces ne sont pas utilisées pour séparer les lettres d’un mot ;</li>\n<li>Les espaces ne sont pas utilisés pour augmenter l’espacement intermots par leur répétition ;</li>\n<li>Les espaces ne sont pas utilisées pour simuler des tableaux ;</li>\n<li>Les espaces ne sont pas utilisées pour simuler des colonnes de texte.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>1.3.2 (A) Meaningful Sequence</li>\n</ul>",
+							"techniques": "<ul>\n<li>G140</li>\n<li>F32</li>\n<li>F33</li>\n<li>F34</li>\n<li>F48</li>\n<li>C6</li>\n<li>C8</li>\n<li>C18</li>\n<li>C22</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.2",
+					"title": "<p>Le contenu visible porteur d’information est restitué aux technologies d’assistance</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "10.2.1",
+							"title": "<p>Le contenu visible porteur d’information est-il restitué aux technologies d’assistance ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n<li>1.3.1 (A) Info and Relationships</li>\n</ul>",
+							"techniques": "<ul>\n<li>G140</li>\n<li>F3</li>\n<li>F87</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.3",
+					"title": "<p>Le contenu est restitué dans un ordre qui permet sa compréhension au travers de technologies d'assistance</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "10.3.1",
+							"title": "<p>Le contenu est-il restitué dans un ordre qui permet sa compréhension au travers de technologies d'assistance ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.2 (A) Meaningful Sequence</li>\n<li>2.4.3 (A) Focus Order</li>\n</ul>",
+							"techniques": "<ul>\n<li>G59</li>\n<li>G140</li>\n<li>F1</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.4",
+					"title": "<p>Le texte peut être redimensionné jusqu’à 200% sans l’aide d’une technologie d’assistance et sans perte de contenu ou de fonctionnalité (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "10.4.1",
+							"title": "<p>L’augmentation de la taille des caractères jusqu’à 200 %, au moins, ne doit pas provoquer de perte d’information à l’une de ces conditions (hors cas particuliers), cette règle est-elle respectée ?</p>\n<ul>\n<li>Lors de l’utilisation de la fonction d’agrandissement du texte du navigateur ;</li>\n<li>Lors de l’utilisation des fonctions de zoom graphique du navigateur ;</li>\n<li>Lors de l’utilisation d’un composant d’interface propre au site permettant d’agrandir le texte ou de zoomer.</li>\n</ul>\n"
+						},
+						{
+							"id": "10.4.2",
+							"title": "<p>L’augmentation de la taille des caractères jusqu’à 200 %, au moins, doit être possible pour l’ensemble du texte dans la page à l’une de ces conditions (hors cas particuliers), cette règle est-elle respectée ?</p>\n<ul>\n<li>Lors de l’utilisation de la fonction d’agrandissement du texte du navigateur ;</li>\n<li>Lors de l’utilisation des fonctions de zoom graphique du navigateur ;</li>\n<li>Lors de l’utilisation d’un composant d’interface propre au site permettant d’agrandir le texte ou de zoomer.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.4 (AA) Resize Text</li>\n</ul>",
+							"techniques": "<ul>\n<li>G146</li>\n<li>G179</li>\n<li>F69</li>\n<li>F80</li>\n<li>SCR34</li>\n<li>C12</li>\n<li>C13</li>\n<li>C14</li>\n<li>C17</li>\n<li>C28</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.5",
+					"title": "<p>La prise de focus est visible pour chaque élément recevant le focus</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "10.5.1",
+							"title": "<p>Pour chaque élément recevant le focus au clavier, la prise de focus vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>Le style du focus natif du navigateur n’est pas supprimé ou dégradé ;</li>\n<li>Chaque style du focus défini par l’auteur est visible.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.3 (AA) Contrast (Minimum)</li>\n</ul>",
+							"techniques": "<ul>\n<li>F24</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.6",
+					"title": "<p>Chaque composant d'interface recevant le focus est au minimum partiellement visible (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "10.6.1",
+							"title": "<p>Pour chaque composant d’interface recevant le focus au clavier, le composant d’interface n’est pas complètement masqué lorsqu’il reçoit le focus, cette règle est-elle respectée (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.1 (A) Use of Color</li>\n</ul>",
+							"techniques": "<ul>\n<li>G183</li>\n<li>F73</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.7",
+					"title": "<p>Les déclarations de couleurs de fond d’élément et de police sont correctement utilisées</p>\n",
+					"tests": [
+						{
+							"id": "10.7.1",
+							"title": "<p>Chaque déclaration de couleurs de police (color), d’un élément susceptible de contenir du texte, est-elle accompagnée d’une déclaration de couleur de fond (background, background-color), au moins, héritée d’un parent?</p>\n"
+						},
+						{
+							"id": "10.7.2",
+							"title": "<p>Chaque déclaration de couleur de fond (background, background-color), d’un élément susceptible de contenir du texte, est-elle accompagnée d’une déclaration de couleur de police (color) au moins, héritée d’un parent?</p>\n"
+						},
+						{
+							"id": "10.7.3",
+							"title": "<p>Chaque utilisation d’une image pour créer une couleur de fond d’un élément susceptible de contenir du texte, via CSS (background, background-image), est-elle accompagnée d’une déclaration de couleur de fond (background, background-color), au moins, héritée d’un parent?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.1 (A) Use of Color</li>\n<li>2.4.7 (AA) Focus Visible</li>\n</ul>",
+							"techniques": "<ul>\n<li>G149</li>\n<li>G165</li>\n<li>G183</li>\n<li>G195</li>\n<li>F73</li>\n<li>F78</li>\n<li>SCR31</li>\n<li>C15</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.8",
+					"title": "<p>Les contenus cachés et les éléments décoratifs sont ignorés par les technologies d’assistance</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "10.8.1",
+							"title": "<p>Chaque contenu caché vérifie-t-il une de ces conditions?</p>\n<ul>\n<li>Le contenu caché a vocation à être ignoré par les technologies d’assistance.</li>\n<li>Le contenu caché n’a pas vocation à être ignoré par les technologies d’assistance et est rendu restituable par les technologies d’assistance suite à une action de l’utilisateur réalisable au clavier ou par tout dispositif de pointage sur un élément précédent le contenu caché ou suite à un repositionnement du focus dessus.</li>\n</ul>\n"
+						},
+						{
+							"id": "10.8.2",
+							"title": "<p>Chaque contenu décoratif est-il ignoré par les technologies d'assistance ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Les technologies d’assistance ne restituent pas le contenu masqué via les propriétés :</p>\n<ul>\n<li>display avec la valeur none (display: none) ;</li>\n</ul>\n<ul>\n<li>visibility avec la valeur hidden (visibility: hidden) ;</li>\n</ul>\n<ul>\n<li>font-size avec la valeur 0 (font-size:0) ;</li>\n</ul>\n<ul>\n<li>Attribut HTML5 hidden ;</li>\n</ul>\n<ul>\n<li>Attribut HTML5 inert ;</li>\n</ul>\n<ul>\n<li>Attribut WAI-ARIA aria-hidden=\"true\".</li>\n</ul>\n<p>Sauf si le contenu contrôlé par aria-hidden n’a pas vocation à être restitué par les technologies d’assistance, la valeur de l’attribut aria-hidden doit être cohérente avec l’état affiché ou masqué du contenu à l’écran.</p>\n<p>Il est possible d’avoir des situations où un contenu contrôlé par hidden ou aria-hidden se trouve momentanément dans un état incohérent avec le statut affiché ou masqué du contenu, par exemple si l’on désire rendre disponible un élément, mais que son affichage à l’écran reste dépendant d’une action ultérieure. Dans ce cas, c’est l’état final du contenu qui doit être considéré.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.2 (A) Meaningful Sequence</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>G57</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.9",
+					"title": "<p>L'information véhiculée uniquement par la forme, la taille ou la position a une alternative</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "10.9.1",
+							"title": "<p>Pour chaque texte ou ensemble de textes qui transmet une information donnée uniquement par la forme, taille ou position, existe-t-il une alternative?</p>\n"
+						},
+						{
+							"id": "10.9.2",
+							"title": "<p>Pour chaque image ou ensemble d'images qui transmet une information donnée uniquement par la forme, taille ou position, existe-t-il une alternative?</p>\n"
+						},
+						{
+							"id": "10.9.3",
+							"title": "<p>Pour chaque média temporel qui transmet une information donnée uniquement par la forme, taille ou position, existe-t-il une alternative?</p>\n"
+						},
+						{
+							"id": "10.9.4",
+							"title": "<p>Pour chaque média non temporel qui transmet une information donnée uniquement par la forme, taille ou position, il existe-t-il une alternative ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.3 (A) Sensory Characteristics</li>\n<li>1.4.1 (A) Use of Color</li>\n</ul>",
+							"techniques": "<ul>\n<li>G96</li>\n<li>G140</li>\n<li>F14</li>\n<li>F26</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.10",
+					"title": "<p>L’alternative de l'information véhiculée uniquement par la forme, la taille ou la position est pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "10.10.1",
+							"title": "<p>Chaque alternative à l'information donnée uniquement par la forme, taille ou position d'un texte ou d'un groupe de texte, est-elle pertinente ?</p>\n"
+						},
+						{
+							"id": "10.10.2",
+							"title": "<p>Chaque alternative à l'information donnée uniquement par la forme, taille ou position d'une image ou d'un groupe d'images, est-elle pertinente ?</p>\n"
+						},
+						{
+							"id": "10.10.3",
+							"title": "<p>Chaque alternative à l'information donnée uniquement par la forme, taille ou position média temporel est-elle pertinente?</p>\n"
+						},
+						{
+							"id": "10.10.4",
+							"title": "<p>Chaque alternative à l'information donnée uniquement par la forme, taille ou position d'un média non temporel, est-t-elle pertinente ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.3 (A) Sensory Characteristics</li>\n<li>1.4.1 (A) Use of Color</li>\n</ul>",
+							"techniques": "<ul>\n<li>G96</li>\n<li>G140</li>\n<li>F14</li>\n<li>F26</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.11",
+					"title": "<p>Les contenus peuvent être présentés sans perte d’information ou de fonctionnalité et sans avoir recours à un double défilement vertical et horizontal (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "10.11.1",
+							"title": "<p>Lorsque le contenu dont le sens de lecture est horizontal est affiché dans une fenêtre réduite à une largeur de 320 px, l’ensemble des informations et des fonctionnalités sont-elles disponibles sans aucun défilement horizontal (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "10.11.2",
+							"title": "<p>Lorsque le contenu dont le sens de lecture est vertical est affiché dans une fenêtre réduite à une hauteur de 256 px, l’ensemble des informations et des fonctionnalités sont-elles disponibles sans aucun défilement vertical (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>320 pixels CSS équivaut à une largeur d’affichage initiale de 1280 pixels CSS avec un zoom de 400 %. Pour un contenu Web conçu pour défiler horizontalement (par exemple, avec du texte vertical), la valeur de 256 pixels CSS équivaut à une hauteur d’affichage initiale de 1024 pixels CSS avec un zoom de 400 %.</p>\n<p>Lorsqu’il est ici question de pixel, il s’agit du pixel CSS tel que défini par le W3C https://www.w3.org/TR/css3-values/</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.10 (AA) Reflow</li>\n</ul>",
+							"techniques": "<ul>\n<li>C34</li>\n<li>C37</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.12",
+					"title": "<p>Les propriétés d’espacement du texte peuvent être redéfinies par la personne utilisatrice sans perte de contenu ou de fonctionnalité (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "10.12.1",
+							"title": "<p>le texte reste-t-il lisible lorsque l’affichage est modifié selon ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>L’espacement entre les lignes (line-height) est défini à au moins 1,5 fois la taille de la police.</li>\n<li>L’espacement suivant les paragraphes (balise <code>&lt;p&gt;</code>) est défini à au moins 2 fois la taille de la police.</li>\n<li>L’espacement des lettres (letter-spacing) est défini à au moins 0,12 fois la taille de la police.</li>\n<li>L’espacement des mots (word-spacing) est défini à au moins 0,16 fois la taille de la police.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.12 (AA) Text Spacing</li>\n</ul>",
+							"techniques": "<ul>\n<li>C8</li>\n<li>C21</li>\n<li>C35</li>\n<li>C36</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "10.13",
+					"title": "<p>La taille de la cible pour les éléments interactifs est d'au moins 24px par 24px (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "10.13.1",
+							"title": "<p>La taille de la cible pour les entrées de pointeur est-elle d'au moins 24px par 24px (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.4.13 (AA) Content on Hover or Focus</li>\n</ul>",
+							"techniques": "<ul>\n<li>F95</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "11",
+			"title": "11. Formulaires",
+			"criteria": [
+				{
+					"id": "11.1",
+					"title": "<p>Chaque champ a une étiquette visible et un nom accessible</p>\n",
+					"tests": [
+						{
+							"id": "11.1.1",
+							"title": "<p>Chaque champ de formulaire permettant de connaître la nature, le type ou le format des informations attendues possède-t-il une étiquette visible en vérifiant une de ces conditions ?</p>\n<ul>\n<li>Un passage de texte visible adjacent est présent</li>\n<li>Un bouton visible adjacent est présent</li>\n<li>Un label visible adjacent est présent</li>\n</ul>\n"
+						},
+						{
+							"id": "11.1.2",
+							"title": "<p>Chaque champ de formulaire vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>Le champ de formulaire possède un attribut WAI-ARIA aria-labelledby référençant un passage de texte identifié.</li>\n<li>Le champ de formulaire possède un attribut WAI-ARIA aria-label.</li>\n<li>Un élément <code>&lt;label&gt;</code> ayant un attribut for est associé au champ de formulaire.</li>\n<li>Le champ de formulaire est imbriqué dans l’élément <code>&lt;label&gt;</code>.</li>\n</ul>\n"
+						},
+						{
+							"id": "11.1.3",
+							"title": "<p>Chaque champ de formulaire associé à une balise <code>&lt;label&gt;</code> ayant un attribut for, vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le champ de formulaire possède un attribut id.</li>\n<li>La valeur de l’attribut for est égale à la valeur de l’attribut id du champ de formulaire associé</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Le libellé du champ doit être visible en toute circonstance.</p>\n<p>Exemple : Le placeholder d'un champ texte qui se transforme en étiquette visible à la prise de focus sur ce champ est conforme.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>2.4.6 (AA) Headings and Labels</li>\n<li>3.3.2 (A) Labels or Instructions</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>G82</li>\n<li>G131</li>\n<li>H44</li>\n<li>H65</li>\n<li>F68</li>\n<li>F82</li>\n<li>F86</li>\n<li>ARIA6</li>\n<li>ARIA9</li>\n<li>ARIA14</li>\n<li>ARIA16</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.2",
+					"title": "<p>Chaque étiquette visible et nom accessible associés à un champ de formulaire sont pertinents (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "11.2.1",
+							"title": "<p>L’étiquette visible permet-elle de connaître la fonction exacte du champ de formulaire auquel elle est associée ?</p>\n"
+						},
+						{
+							"id": "11.2.2",
+							"title": "<p>Le nom accessible permet-il de connaître la fonction exacte du champ de formulaire auquel il est associé (hors cas particuluiers)?</p>\n"
+						},
+						{
+							"id": "11.2.3",
+							"title": "<p>Le nom accessible de chaque champ contient-il au moins le contenu de l’étiquette visible ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "11.3",
+					"title": "<p>Chaque étiquette visible et son champ sont accolés (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "11.3.1",
+							"title": "<p>Chaque étiquette de champ et son champ associé sont-ils accolés ?</p>\n"
+						},
+						{
+							"id": "11.3.2",
+							"title": "<p>Chaque étiquette accolée à un champ (à l’exception des cases à cocher, bouton radio ou balises ayant un attribut WAI-ARIA role=\"checkbox\", role=\"radio\" ou role=\"switch\"), vérifie-t-elle ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>L’étiquette est visuellement accolée immédiatement au-dessus ou à gauche du champ de formulaire lorsque le sens de lecture de la langue de l’étiquette est de gauche à droite.</li>\n<li>L’étiquette est visuellement accolée immédiatement au-dessus ou à droite du champ de formulaire lorsque le sens de lecture de la langue de l’étiquette est de droite à gauche.</li>\n</ul>\n"
+						},
+						{
+							"id": "11.3.3",
+							"title": "<p>Chaque étiquette accolée à un champ de type checkbox ou radio ou à une balise ayant un attribut WAI-ARIA role=\"checkbox\", role=\"radio\" ou role=\"switch\", vérifie-t-elle ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>L’étiquette est visuellement accolée immédiatement au-dessous ou à droite du champ de formulaire lorsque le sens de lecture de la langue de l’étiquette est de gauche à droite.</li>\n<li>L’étiquette est visuellement accolée immédiatement au-dessous ou à gauche du champ de formulaire lorsque le sens de lecture de la langue de l’étiquette est de droite à gauche.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.2.4 (AA) Consistent Identification</li>\n</ul>",
+							"techniques": "<ul>\n<li>F31</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.4",
+					"title": "<p>Les champs de même nature sont regroupés si nécessaire</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "11.4.1",
+							"title": "<p>Les champs de même nature vérifient-ils l’une de ces conditions, si nécessaire ?</p>\n<ul>\n<li>Les champs de même nature sont regroupés dans une balise <code>&lt;fieldset&gt;</code>.</li>\n<li>Les champs de même nature sont regroupés dans une balise possédant un attribut WAI-ARIA role=\"group\".</li>\n<li>Les champs de même nature de type radio (<code>&lt;input type=\"radio\"&gt;</code>) ou balises possédant un attribut WAI-ARIA role=\"radio\") sont regroupés dans une balise possédant un attribut WAI-ARIA role=\"radiogroup\" ou role=\"group\".</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.3.2 (A) Labels or Instructions</li>\n</ul>",
+							"techniques": "<ul>\n<li>G162</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.5",
+					"title": "<p>Chaque regroupement de champs de même nature a une légende</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "11.5.1",
+							"title": "<p>Chaque regroupement de champs de même nature vérifie-t-il une de ces conditions :</p>\n<ul>\n<li>le regroupement est un élément fieldset qui possède une légende ;</li>\n<li>le regoupement possède une étiquette accolée et un attribut WAI-ARIA aria-label qui reprend au moins l’intitulé de celle-ci</li>\n<li>le regroupement possède une étiquette accolée et un attribut WAI-ARIA aria-labelledby qui pointe celle-ci</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>3.3.2 (A) Labels or Instructions</li>\n</ul>",
+							"techniques": "<ul>\n<li>H71</li>\n<li>ARIA17</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.6",
+					"title": "<p>La légende de chaque regroupement de champs de même nature est pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "11.6.1",
+							"title": "<p>La légende associée à un regroupement de champs de même nature est-elle pertinente ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>3.3.2 (A) Labels or Instructions</li>\n</ul>",
+							"techniques": "<ul>\n<li>H71</li>\n<li>ARIA17</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.7",
+					"title": "<p>Les items de même nature d’une liste de choix sont regroupés de manière pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "11.7.1",
+							"title": "<p>Pour chaque balise <code>&lt;select&gt;</code>, les items de même nature d’une liste de choix sont-ils regroupés avec une balise <code>&lt;optgroup&gt;</code>, si nécessaire ?</p>\n"
+						},
+						{
+							"id": "11.7.2",
+							"title": "<p>Dans chaque balise <code>&lt;select&gt;</code>, chaque balise <code>&lt;optgroup&gt;</code> possède-t-elle un attribut label ?</p>\n"
+						},
+						{
+							"id": "11.7.3",
+							"title": "<p>Pour chaque balise <code>&lt;optgroup&gt;</code> ayant un attribut label, le contenu de l’attribut label est-il pertinent ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>3.3.2 (A) Labels or Instructions</li>\n</ul>",
+							"techniques": "<ul>\n<li>H71</li>\n<li>ARIA17</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.8",
+					"title": "<p>Chaque bouton a un intitulé visible et un nom accessible.</p>\n",
+					"tests": [
+						{
+							"id": "11.8.1",
+							"title": "<p>Chaque bouton a-t-il un intitulé visible ?</p>\n"
+						},
+						{
+							"id": "11.8.2",
+							"title": "<p>Chaque bouton a-t-il un nom accessible ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "11.9",
+					"title": "<p>L’intitulé visible et le nom accessible de chaque bouton sont pertinents (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "11.9.1",
+							"title": "<p>L'intitulé visible de chaque bouton est pertinent (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "11.9.2",
+							"title": "<p>Le nom accessible de chaque bouton est pertinent ?</p>\n"
+						},
+						{
+							"id": "11.9.3",
+							"title": "<p>Le nom accessible de chaque bouton contient-il au moins l'intitulé visible (hors cas particulier) ?</p>\n"
+						},
+						{
+							"id": "11.9.4",
+							"title": "<p>Chaque bouton de type image (balise <code>&lt;input&gt;</code> avec l’attribut type=\"image\") porteur d’information, qui nécessite une description détaillée, vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Il existe un nom accessible contenant la référence à une description détaillée adjacente à l’image.</li>\n<li>Il existe un lien ou un bouton adjacent permettant d’accéder à la description détaillée.</li>\n<li>Il existe un attribut WAI-ARIA aria-describedby associant un passage de texte faisant office de description détaillée.</li>\n</ul>\n"
+						},
+						{
+							"id": "11.9.5",
+							"title": "<p>Chaque bouton de type image (balise <code>&lt;input&gt;</code> avec l’attribut type=\"image\") porteur d’information, ayant une description détaillée, vérifie-t-il ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>La description détaillée dans la page et signalée par le nom accessible est pertinente.</li>\n<li>La description détaillée via un lien ou un bouton adjacent est pertinente.</li>\n<li>Le passage de texte associé via l’attribut WAI-ARIA aria-describedby est pertinent.</li>\n</ul>\n"
+						},
+						{
+							"id": "11.9.6",
+							"title": "<p>Chaque bouton « image texte » (balise <code>&lt;input&gt;</code> avec l’attribut type=\"image\") porteur d’information, en l’absence d’un mécanisme de remplacement, doit si possible être remplacé par du texte stylé. Cette règle est-elle respectée (hors cas particuliers) ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "11.10",
+					"title": "<p>Le caractère obligatoire ou facultatif de chaque champ de saisie est identifiable (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "11.10.1",
+							"title": "<p>Les indications du caractère obligatoire ou facultatif de la saisie des champs vérifient-elles une de ces conditions (hors cas particuliers)</p>\n<ul>\n<li>Pour tous les champs obligatoires une indication de champ obligatoire est visible et restitué aux technologies d’assistance et permet d’identifier nommément le champ concerné avant sa saisie.</li>\n<li>Pour tous les champs facultatifs une indication de champ facultatif est visible et restitué aux technologies d’assistance et permet d’identifier nommément le champ concerné avant sa saisie.</li>\n<li>Une indication générale du caractère facultatif ou obligatoire applicable à la totalité des champs, positionnée avant ceux-ci, est visible et restitué aux technologies d’assistance.</li>\n</ul>\n"
+						},
+						{
+							"id": "11.10.2",
+							"title": "<p>Les champs obligatoires ayant l’attribut aria-required=\"true\" ou required vérifient-ils une de ces conditions ?</p>\n<ul>\n<li>Une indication de champ obligatoire est visible et restitué aux technologies d’assistance et permet d’identifier nommément le champ concerné.</li>\n<li>Une indication de champ obligatoire est visible et restitué aux technologies d’assistance et située dans l’étiquette associée au champ.</li>\n<li>Une indication de champ obligatoire est visible et restitué aux technologies d’assistance et située dans le passage de texte associé au champ.</li>\n<li>Une indication de champ obligatoire est visible et restitué aux technologies d’assistance et située dans la légende associée au groupe de champs.</li>\n</ul>\n"
+						},
+						{
+							"id": "11.10.3",
+							"title": "<p>Les champs ayant l’attribut aria-invalid=\"true\" dont la saisie requiert un type de données et/ou de format obligatoires vérifient-ils une de ces conditions ?</p>\n<ul>\n<li>Une instruction ou une indication du type de données et/ou de format obligatoire est visible et restitué aux technologies d’assistance et permet d’identifier nommément le champ concerné.</li>\n<li>Une instruction ou une indication du type de données et/ou de format obligatoire est visible et restitué aux technologies d’assistance et est située dans la balise <code>&lt;label&gt;</code> associée au champ.</li>\n<li>Une instruction ou une indication du type de données et/ou de format obligatoire est visible et restitué aux technologies d’assistance et est située dans le passage de texte associé au champ.</li>\n<li>Une instruction ou une indication du type de données et/ou de format obligatoire est visible et restitué aux technologies d’assistance et est située dans le titre du groupe de champs.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Le test 11.10.1 et le test 11.10.2 traitent des champs de manière indépendante, néanmoins, il faut garantir que la méthode choisie pour avertir les utilisateurs (champs obligatoires ou champs facultatifs) soit cohérente sur l’ensemble du formulaire.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.5.3 (A) Label in Name</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>H36</li>\n<li>H91</li>\n<li>ARIA6</li>\n<li>ARIA9</li>\n<li>ARIA14</li>\n<li>ARIA16</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.11",
+					"title": "<p>Le type de donnée et/ou le format attendu est disponible pour chaque champ de formulaire, si nécessaire</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "11.11.1",
+							"title": "<p>Chaque champ (ou groupe de champs) de formulaire qui attend un type de données et/ou un format spécifique respecte-t-il ces conditions ?</p>\n<ul>\n<li>Le type de données et/ou de format est visible et permet d’identifier nommément le champ concerné ;</li>\n<li>Le type de données et/ou de format est visible et associé au champ concerné de manière à être restitué par les technologies d’assistance.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.3.1 (A) Error Identification</li>\n<li>3.3.2 (A) Labels or Instructions</li>\n</ul>",
+							"techniques": "<ul>\n<li>G83</li>\n<li>G84</li>\n<li>G85</li>\n<li>G89</li>\n<li>G184</li>\n<li>H44</li>\n<li>H81</li>\n<li>H89</li>\n<li>H90</li>\n<li>F81</li>\n<li>SCR18</li>\n<li>SCR32</li>\n<li>ARIA1</li>\n<li>ARIA2</li>\n<li>ARIA6</li>\n<li>ARIA9</li>\n<li>ARIA16</li>\n<li>ARIA21</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.12",
+					"title": "<p>La saisie est facilitée pour chaque champ qui attend une donnée de la personne utilisatrice</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "11.12.1",
+							"title": "<p>Chaque champ de formulaire dont l’objet se rapporte à une information concernant la personne utilisatrice vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le champ de formulaire possède un attribut autocomplete ;</li>\n<li>L’attribut autocomplete est pourvu d’une valeur présente dans la liste des valeurs possibles pour l’attribut autocomplete associés à un champ de formulaire ;</li>\n<li>La valeur indiquée pour l’attribut autocomplete est pertinente au regard du type d’information attendu.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>La liste des valeurs possibles pour l’attribut autocomplete repose sur la liste des valeurs présentes dans la spécification WCAG2.2 qui reprend elle-même la liste des valeurs de type \"field name\" de la spécification HTML5. Le critère WCAG demande à ce que l’une de ces valeurs soit présente pour qualifier un champ de saisie concernant la personne utilisatrice.</p>\n<p>Ce que le critère WCAG laisse implicite, ce sont les différentes règles de construction possibles pour obtenir une valeur (simple ou composée) pour l’attribut autocomplete. Il appartient à l'équipe de développement de fournir à l’attribut autocomplete une valeur ou un ensemble de valeurs valides au regard des exigences de l’algorithme fourni par la spécification HTML5. Ainsi, un attribut autocomplete ne peut contenir qu’une seule valeur de type \"field name\", comme \"name\" ou \"street-address\". On peut avoir également un ensemble composé de différentes valeurs comme, par exemple, autocomplete=\"shipping name\" ou autocomplete=\"section-software shipping street-address\" : \"section-software\" renvoie à une valeur de type \"scope\" et \"shipping\" à une valeur de type \"hint set\", mais toujours une seule valeur de type \"field name\".</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.3.3 (AA) Error Suggestion</li>\n</ul>",
+							"techniques": "<ul>\n<li>G84</li>\n<li>G85</li>\n<li>G89</li>\n<li>G177</li>\n<li>H89</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.13",
+					"title": "<p>Chaque information précédemment saisie par la personne utilisatrice est préremplie ou sélectionnable (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "11.13.1",
+							"title": "<p>Les informations précédemment saisies par la personne utilisatrice ou fournies à la personne utilisatrice, et qui doivent être à nouveau saisies dans le même processus sont-elles soit (hors cas particuliers) :</p>\n<ul>\n<li>préremplies, ou</li>\n<li>disponibles pour être sélectionnées par la personne utilisatrice.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.3.4 (AA) Error Prevention (Legal, Financial, Data)</li>\n</ul>",
+							"techniques": "<ul>\n<li>G98</li>\n<li>G99</li>\n<li>G155</li>\n<li>G164</li>\n<li>G168</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.14",
+					"title": "<p>Les erreurs de saisie sont explicites</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "11.14.1",
+							"title": "<p>Le message d’erreur fournissant une instruction ou une indication du type de données et/ou de format attendu des champs vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le message d’erreur est visible et identifie le champ concerné.</li>\n<li>Le champ dispose de l’attribut aria-invalid=\"true\".</li>\n</ul>\n"
+						},
+						{
+							"id": "11.14.2",
+							"title": "<p>Le message d’erreur indiquant l’absence de saisie d’un champ obligatoire vérifie-t-il ces conditions ?</p>\n<ul>\n<li>Le message d’erreur est visible et permet d’identifier nommément le champ concerné.</li>\n<li>Le champ obligatoire dispose de l’attribut aria-invalid=\"true\".</li>\n</ul>\n"
+						},
+						{
+							"id": "11.14.3",
+							"title": "<p>Les champs ayant l’attribut aria-invalid=\"true\" vérifient-ils une de ces conditions ?</p>\n<ul>\n<li>Le message d’erreur est visible, restitué aux technologies d'assistance et situé dans l’étiquette associée au champ.</li>\n<li>Le message d’erreur est visible, restitué aux technologies d'assistance et situé dans le passage de texte associé au champ.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.5 (AA) Identify Input Purpose</li>\n</ul>",
+							"techniques": "<ul>\n<li>H98</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "11.15",
+					"title": "<p>Le contrôle de saisie est accompagné, si nécessaire, des types, formats de données ou suggestions des valeurs attendues</p>\n",
+					"tests": [
+						{
+							"id": "11.15.1",
+							"title": "<p>Pour chaque erreur de saisie, les types et les formats de données sont-ils suggérés, si nécessaire ?</p>\n"
+						},
+						{
+							"id": "11.15.2",
+							"title": "<p>Pour chaque erreur de saisie, des exemples de valeurs attendues sont-ils suggérés, si nécessaire ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Certains types de contrôles en HTML5 proposent des messages d’aide à la saisie automatique : par exemple le type email affiche un message du type « veuillez saisir une adresse e-mail valide » dans le cas où l’adresse e-mail saisie ne correspond pas au format attendu. Ces messages sont personnalisables via l’API Constraint Validation, ce qui permet de personnaliser les messages d’erreur et de valider le critère. L’attribut pattern permet d’effectuer automatiquement des contrôles de format (via des expressions régulières) et valide également le critère.</p>"
+				},
+				{
+					"id": "11.16",
+					"title": "<p>La personne utilisatrice peut modifier, mettre à jour ou récupérer les données saisies dans chaque formulaire qui modifie ou supprime des données, ou qui transmet des réponses à un test ou à un examen, ou dont la validation a des conséquences financières ou juridiques</p>\n",
+					"tests": [
+						{
+							"id": "11.16.1",
+							"title": "<p>Pour chaque formulaire qui modifie ou supprime des données, ou qui transmet des réponses à un test ou un examen, ou dont la validation a des conséquences financières ou juridiques, la saisie des données vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La personne utilisatrice peut modifier ou annuler les données et les actions effectuées sur ces données après la validation du formulaire ;</li>\n<li>La personne utilisatrice peut vérifier et corriger les données avant la validation d’un formulaire en plusieurs étapes ;</li>\n<li>Un mécanisme de confirmation explicite, via une case à cocher (balise <code>&lt;input&gt;</code> de type checkbox ou balise ayant un attribut WAI-ARIA role=\"checkbox\") ou une étape supplémentaire, est présent.</li>\n</ul>\n"
+						},
+						{
+							"id": "11.16.2",
+							"title": "<p>Chaque formulaire dont la validation modifie ou supprime des données à caractère financier, juridique ou personnel vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>Un mécanisme permet de récupérer les données supprimées ou modifiées par la personne utilisatrice ;</li>\n<li>Un mécanisme de demande de confirmation explicite de la suppression ou de la modification, via un champ de formulaire ou une étape supplémentaire, est proposé</li>\n</ul>\n"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "12",
+			"title": "12. Navigation",
+			"criteria": [
+				{
+					"id": "12.1",
+					"title": "<p>Chaque ensemble de pages dispose d'au moins deux systèmes de navigation (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "12.1.1",
+							"title": "<p>Chaque ensemble de pages vérifie-t-il une de ces conditions (hors cas particuliers)</p>\n<ul>\n<li>Un menu de navigation et un plan du site sont présents.</li>\n<li>Un menu de navigation et un moteur de recherche sont présents.</li>\n<li>Un moteur de recherche et un plan du site sont présents.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.4.5 (AA) Multiple Ways</li>\n</ul>",
+							"techniques": "<ul>\n<li>G63</li>\n<li>G64</li>\n<li>G161</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.2",
+					"title": "<p>Chaque système de navigation est toujours à la même place (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "12.2.1",
+							"title": "<p>Dans chaque ensemble de pages, chaque page disposant d’un menu ou de barres de navigation (ou des deux) vérifie-t-elle ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le menu et les barres de navigation sont toujours à la même place dans la présentation.</li>\n<li>Le menu et les barres de navigation se présentent toujours dans le même ordre relatif dans le code source.</li>\n</ul>\n"
+						},
+						{
+							"id": "12.2.2",
+							"title": "<p>Dans chaque ensemble de pages, la page « plan du site » est-elle accessible à partir d’une fonctionnalité identique ?</p>\n"
+						},
+						{
+							"id": "12.2.3",
+							"title": "<p>Dans chaque ensemble de pages, la fonctionnalité vers la page « plan du site » est-elle située à la même place dans la présentation ?</p>\n"
+						},
+						{
+							"id": "12.2.4",
+							"title": "<p>Dans chaque ensemble de pages, la fonctionnalité vers la page « plan du site » se présente-t-elle toujours dans le même ordre relatif dans le code source ?</p>\n"
+						},
+						{
+							"id": "12.2.5",
+							"title": "<p>Dans chaque ensemble de pages, le moteur de recherche est-il accessible à partir d’une fonctionnalité identique ?</p>\n"
+						},
+						{
+							"id": "12.2.6",
+							"title": "<p>Dans chaque ensemble de pages, la fonctionnalité vers le moteur de recherche est-elle située à la même place dans la présentation ?</p>\n"
+						},
+						{
+							"id": "12.2.7",
+							"title": "<p>Dans chaque ensemble de pages, la fonctionnalité vers le moteur de recherche se présente-t-elle toujours dans le même ordre relatif dans le code source ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.2.3 (AA) Consistent Navigation</li>\n</ul>",
+							"techniques": "<ul>\n<li>G61</li>\n<li>F66</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.3",
+					"title": "<p>Chaque mécanisme d'aide est toujours à la même place (hors cas particuliers)</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "12.3.1",
+							"title": "<p>Le mécanisme d'aide vérifie-t-il ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le mécanisme d'aide est situé à la même place dans la présentation ;</li>\n<li>Le mécanisme d'aide se présente toujours dans le même ordre relatif dans le code source</li>\n</ul>\n"
+						},
+						{
+							"id": "12.3.2",
+							"title": "<p>Dans chaque ensemble de pages, le lien vers le mécanisme d'aide vérifie-t-il ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le lien vers le mécanisme d'aide est situé à la même place dans la présentation ;</li>\n<li>Le lien vers le mécanisme d'aide se présente toujours dans le même ordre relatif dans le code source ;</li>\n<li>Le lien vers le mécanisme d'aide est visible ou, à défaut, visible à la prise de focus ;</li>\n<li>Le lien vers le mécanisme d'aide est fonctionnel.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.4.5 (AA) Multiple Ways</li>\n</ul>",
+							"techniques": "<ul>\n<li>G63</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.4",
+					"title": "<p>Le « plan du site » est pertinent</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "12.4.1",
+							"title": "<p>Le « plan du site » est-il représentatif de l’architecture générale du site ?</p>\n"
+						},
+						{
+							"id": "12.4.2",
+							"title": "<p>Les liens du plan du site sont-ils fonctionnels ?</p>\n"
+						},
+						{
+							"id": "12.4.3",
+							"title": "<p>Les liens du plan du site renvoient-ils bien vers les pages indiquées par l’intitulé ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.4.5 (AA) Multiple Ways</li>\n<li>3.2.3 (AA) Consistent Navigation</li>\n</ul>",
+							"techniques": "<ul>\n<li>G61</li>\n<li>G63</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.5",
+					"title": "<p>Un lien d’évitement ou d’accès rapide à la zone de contenu principal est présent</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "12.5.1",
+							"title": "<p>Un lien permet-il d’éviter la zone de contenu principal ou d’y accéder (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "12.5.2",
+							"title": "<p>Dans chaque ensemble de pages, le lien d’évitement ou d’accès rapide à la zone de contenu principal vérifie-t-il ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le lien est situé à la même place dans la présentation ;</li>\n<li>Le lien se présente toujours dans le même ordre relatif dans le code source ;</li>\n<li>Le lien est visible ou, à défaut, visible à la prise de focus ;</li>\n<li>Le lien est fonctionnel.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.2.3 (AA) Consistent Navigation</li>\n</ul>",
+							"techniques": "<ul>\n<li>G61</li>\n<li>F66</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.6",
+					"title": "<p>Les zones de regroupement de contenus présentes dans plusieurs documents (à l’exception des zones principales constituant la structure du document) peuvent être atteintes ou évitées, si nécessaire</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "12.6.1",
+							"title": "<p>Les zones de regroupement de contenus présentes dans plusieurs pages web (à l’exception des zones principales constituant la structure du document) respectent-elles au moins une de ces conditions, si nécessaire ?</p>\n<ul>\n<li>La zone possède un rôle calculé correspondant à sa nature.</li>\n<li>La zone possède un titre dont le contenu permet de comprendre la nature du contenu de la zone.</li>\n<li>La zone peut être masquée par le biais d’un bouton précédent directement la zone dans l’ordre du code source.</li>\n<li>La zone peut être évitée par le biais d’un lien d’évitement précédent directement la zone dans l’ordre du code source.</li>\n<li>La zone peut être atteinte par le biais d’un lien d’accès rapide visible ou, à défaut, visible à la prise de focus.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>2.4.1 (A) Bypass Blocks</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>H69</li>\n<li>G115</li>\n<li>ARIA4</li>\n<li>ARIA11</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.7",
+					"title": "<p>L’ordre de tabulation au clavier est cohérent</p>\n",
+					"tests": [
+						{
+							"id": "12.7.1",
+							"title": "<p>L’ordre de tabulation au clavier dans le contenu est-il cohérent ?</p>\n"
+						},
+						{
+							"id": "12.7.2",
+							"title": "<p>Pour chaque script qui met à jour ou insère un contenu, l’ordre de tabulation au clavier reste-t-il cohérent ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.4.1 (A) Bypass Blocks</li>\n<li>2.4.3 (A) Focus Order</li>\n<li>3.2.3 (AA) Consistent Navigation</li>\n</ul>",
+							"techniques": "<ul>\n<li>G1</li>\n<li>G59</li>\n<li>G123</li>\n<li>G124</li>\n<li>SCR28</li>\n<li>F66</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.8",
+					"title": "<p>La navigation ne contient pas de piège au clavier</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "12.8.1",
+							"title": "<p>Chaque élément recevant le focus vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>Il est possible d’atteindre l’élément suivant ou précédent pouvant recevoir le focus avec la touche de tabulation.</li>\n<li>La personne utilisatrice est informée d’un mécanisme fonctionnel permettant d’atteindre au clavier l’élément suivant ou précédent pouvant recevoir le focus.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.4.3 (A) Focus Order</li>\n</ul>",
+							"techniques": "<ul>\n<li>G59</li>\n<li>H4</li>\n<li>F44</li>\n<li>F85</li>\n<li>SCR26</li>\n<li>SCR27</li>\n<li>SCR37</li>\n<li>C27</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.9",
+					"title": "<p>Les raccourcis clavier n’utilisant qu’une seule touche (lettre minuscule ou majuscule, ponctuation, chiffre ou symbole) sont contrôlables par la personne utilisatrice</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "12.9.1",
+							"title": "<p>Chaque raccourci clavier n’utilisant qu’une seule touche (lettre minuscule ou majuscule, ponctuation, chiffre ou symbole) vérifie-t-il l’une de ces conditions ?</p>\n<ul>\n<li>Un mécanisme est disponible pour désactiver le raccourci clavier.</li>\n<li>Un mécanisme est disponible pour configurer la touche de raccourci clavier au moyen des touches de modification (Ctrl, Alt, Maj, etc.).</li>\n<li>Dans le cas d’un composant d’interface utilisateur, le raccourci clavier qui lui est associé ne peut être activé que si le focus clavier est sur ce composant.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.1.1 (A) Keyboard</li>\n<li>2.1.2 (A) No Keyboard Trap</li>\n</ul>",
+							"techniques": "<ul>\n<li>G21</li>\n<li>H91</li>\n<li>F10</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "12.10",
+					"title": "<p>Les composants (bouton, lien, étiquette, image) ayant la même fonction dans une même page ou dans un ensemble de pages sont cohérents</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "12.10.1",
+							"title": "<p>Chaque composant (bouton, lien, étiquette, image) ayant la même fonction et répété plusieurs fois dans une même page est-il cohérent ?</p>\n"
+						},
+						{
+							"id": "12.10.2",
+							"title": "<p>Chaque composant (bouton, lien, étiquette, image) ayant la même fonction dans un ensemble de pages est-il cohérent ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.1.4 (A) Character Key Shortcuts</li>\n</ul>",
+							"techniques": "<ul>\n<li>F99</li>\n<li>G217</li>\n</ul>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "13",
+			"title": "13. Consultation",
+			"criteria": [
+				{
+					"id": "13.1",
+					"title": "<p>La personne utilisatrice a le contrôle des limites de temps (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.1.1",
+							"title": "<p>Chaque procédé de rafraîchissement (p. ex. balise <code>&lt;object&gt;</code>, balise <code>&lt;embed&gt;</code>, balise <code>&lt;svg&gt;</code>, balise <code>&lt;canvas&gt;</code>, balise <code>&lt;meta&gt;</code>) vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>La personne utilisatrice peut arrêter ou relancer le rafraîchissement.</li>\n<li>La personne utilisatrice peut augmenter la limite de temps entre deux rafraîchissements de dix fois, au moins.</li>\n<li>La personne utilisatrice est averti de l’imminence du rafraîchissement et dispose de vingt secondes, au moins, pour augmenter la limite de temps avant le prochain rafraîchissement.</li>\n<li>La limite de temps entre deux rafraîchissements est de vingt heures, au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "13.1.2",
+							"title": "<p>Chaque procédé de redirection effectué via une balise <code>&lt;meta&gt;</code> est-il immédiat (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "13.1.3",
+							"title": "<p>Chaque procédé de redirection effectué via un script vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>La personne utilisatrice peut arrêter ou relancer la redirection.</li>\n<li>La personne utilisatrice peut augmenter la limite de temps avant la redirection de dix fois, au moins.</li>\n<li>La personne utilisatrice est averti de l’imminence de la redirection et dispose de vingt secondes, au moins, pour augmenter la limite de temps avant la prochaine redirection.</li>\n<li>La limite de temps avant la redirection est de vingt heures, au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "13.1.4",
+							"title": "<p>Chaque procédé limitant le temps d’une session vérifie-t-il une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>La personne utilisatrice peut supprimer la limite de temps.</li>\n<li>La personne utilisatrice peut augmenter la limite de temps.</li>\n<li>La limite de temps avant la fin de la session est de vingt heures au moins.</li>\n</ul>\n"
+						},
+						{
+							"id": "13.1.5",
+							"title": "<p>Chaque limite de temps imposée à la personne utilisatrice pour effectuer une action ou consulter un contenu vérifie-t-elle une de ces conditions (hors cas particuliers) :</p>\n<ul>\n<li>La personne utilisatrice peut suspendre ou supprimer la limite de temps</li>\n<li>La personne utilisatrice peut augmenter la limite de temps de dix fois, au moins</li>\n<li>La personne utilisatrice est averti de l’imminence de la limite et dispose de vingt secondes, au moins, pour augmenter la limite de temps</li>\n<li>La limite de temps est de vingt heures, au moins</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.2.1 (A) Timing Adjustable</li>\n<li>2.2.2 (A) Pause, Stop, Hide</li>\n</ul>",
+							"techniques": "<ul>\n<li>F40</li>\n<li>F41</li>\n<li>F58</li>\n<li>F61</li>\n<li>G75</li>\n<li>G76</li>\n<li>G110</li>\n<li>G133</li>\n<li>G180</li>\n<li>G186</li>\n<li>G198</li>\n<li>H76</li>\n<li>SCR1</li>\n<li>SCR16</li>\n<li>SCR36</li>\n<li>SVR1</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.2",
+					"title": "<p>L’ouverture d’une nouvelle fenêtre ne doit pas être déclenchée sans action de la personne utilisatrice</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.2.1",
+							"title": "<p>L’ouverture d’une nouvelle fenêtre ne doit pas être déclenchée sans action de la personne utilisatrice. Cette règle est-elle respectée ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>3.2.1 (A) On focus</li>\n</ul>",
+							"techniques": "<ul>\n<li>F55</li>\n<li>G107</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.3",
+					"title": "<p>Chaque document bureautique en téléchargement possède, si nécessaire, une version conforme au RGAA (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "13.3.1",
+							"title": "<p>Chaque fonctionnalité de téléchargement d’un document bureautique vérifie-t-elle une de ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Le document en téléchargement est compatible avec l’accessibilité ;</li>\n<li>Il en existe une version alternative en téléchargement compatible avec l’accessibilité ;</li>\n<li>Il en existe une version alternative au format HTML compatible avec l’accessibilité.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Pour être qu'un document soit compatible avec l'accessibilité, le document doit respecter l'intégralité des critères applicables du RGAA bureautique.</p>"
+				},
+				{
+					"id": "13.4",
+					"title": "<p>Chaque document bureautique et sa version accessible offrent la même information (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.4.1",
+							"title": "<p>Chaque version compatible avec l’accessibilité, p. ex. HTML ou EPUB, d’un document bureautique offre-t-elle la même information?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n<li>1.3.1 (A) Info and Relationships</li>\n<li>1.3.2 (A) Meaningful Sequence</li>\n<li>2.4.1 (A) Bypass Blocks</li>\n<li>2.4.3 (A) Focus Order</li>\n<li>3.1.1 (A) Language of Page</li>\n<li>4.1.2 (A) Name, Role, Value</li>\n</ul>",
+							"techniques": "<ul>\n<li>F15</li>\n<li>G10</li>\n<li>G135</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.5",
+					"title": "<p>Pour chaque fonctionnalité de conversion d’un document, les informations relatives à l’accessibilité disponibles dans le document source sont conservées dans le document de destination</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.5.1",
+							"title": "<p>Pour chaque fonctionnalité de conversion d’un document, les informations relatives à l’accessibilité disponibles dans le document source sont-elles conservées dans le document de destination (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>La conservation des informations relatives à l’accessibilité disponibles s’effectue dans les limites des capacités du format du document de destination.</p>\n<p>Par exemple, si la conversion se fait depuis un format HTML vers un format TXT, les alternatives textuelles des images doivent être présentes.</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>F71</li>\n<li>G135</li>\n<li>H86</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.6",
+					"title": "<p>Chaque contenu cryptique (art ASCII, émoticone, syntaxe cryptique) a une alternative</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.6.1",
+							"title": "<p>Chaque contenu cryptique informatif vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>La signification du contenu est donnée dans le contexte adjacent.</li>\n<li>La signification du contenu est mise à disposition par une méthode compatible avec l’accessibilité.</li>\n</ul>\n"
+						},
+						{
+							"id": "13.6.2",
+							"title": "<p>Chaque contenu cryptique décoratif est-il correctement ignoré par les technologies d’assistance au moyen d’un attribut WAI-ARIA aria-hidden=\"true\" ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Un contenu cryptique masqué aux technologies d'assistance rend le critère non applicable</p>",
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.1.1 (A) Non-text Content</li>\n</ul>",
+							"techniques": "<ul>\n<li>F71</li>\n<li>F72</li>\n<li>H86</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.7",
+					"title": "<p>Chaque alternative de contenu cryptique (art ASCII, émoticône, syntaxe cryptique) est pertinente</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.7.1",
+							"title": "<p>L'alternative de chaque contenu cryptique informatif vérifie-t-elle une de ces conditions ?</p>\n<ul>\n<li>La signification donnée dans le contexte adjacent est pertinente.</li>\n<li>La signification mise à disposition par une méthode compatible avec l’accessibilité est pertinente.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.3.1 (A) Three Flashes or Below Threshold</li>\n</ul>",
+							"techniques": "<ul>\n<li>G15</li>\n<li>G19</li>\n<li>G176</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.8",
+					"title": "<p>Les changements brusques de luminosité ou les effets de flash sont correctement utilisés</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.8.1",
+							"title": "<p>Chaque image ou élément multimédia (balise <code>&lt;video&gt;</code>, balise <code>&lt;img&gt;</code>, balise <code>&lt;svg&gt;</code>, balise <code>&lt;canvas&gt;</code>, balise <code>&lt;embed&gt;</code> ou balise <code>&lt;object&gt;</code>) qui provoque un changement brusque de luminosité ou un effet de flash vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>La fréquence de l’effet est inférieure à 3 par seconde ;</li>\n<li>La surface totale cumulée des effets est inférieure ou égale à 21824 pixels.</li>\n</ul>\n"
+						},
+						{
+							"id": "13.8.2",
+							"title": "<p>Chaque script qui provoque un changement brusque de luminosité ou un effet de flash vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>La fréquence de l’effet est inférieure à 3 par seconde ;</li>\n<li>La surface totale cumulée des effets est inférieure ou égale à 21824 pixels.</li>\n</ul>\n"
+						},
+						{
+							"id": "13.8.3",
+							"title": "<p>Chaque mise en forme CSS qui provoque un changement brusque de luminosité ou un effet de flash vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>La fréquence de l’effet est inférieure ou égale à 3 par seconde.</li>\n<li>La surface totale cumulée des effets est inférieure ou égale à 21824 pixels.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.2.1 (A) Timing Adjustable</li>\n<li>2.2.2 (A) Pause, Stop, Hide</li>\n</ul>",
+							"techniques": "<ul>\n<li>F4</li>\n<li>F7</li>\n<li>F16</li>\n<li>F47</li>\n<li>F50</li>\n<li>G4</li>\n<li>G11</li>\n<li>G152</li>\n<li>G186</li>\n<li>G187</li>\n<li>G191</li>\n<li>SCR22</li>\n<li>SCR33</li>\n<li>SCR36</li>\n<li>SM11</li>\n<li>SM12</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.9",
+					"title": "<p>Chaque contenu en mouvement ou clignotant est contrôlable par la personne utilisatrice</p>\n",
+					"level": "AA",
+					"tests": [
+						{
+							"id": "13.9.1",
+							"title": "<p>Chaque contenu en mouvement déclenché automatiquement, vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>La durée du mouvement est inférieure ou égale à 5 secondes ;</li>\n<li>La personne utilisatrice peut arrêter et relancer le mouvement ;</li>\n<li>La personne utilisatrice peut afficher et masquer le contenu en mouvement ;</li>\n<li>La personne utilisatrice peut afficher la totalité de l’information sans le mouvement.</li>\n</ul>\n"
+						},
+						{
+							"id": "13.9.2",
+							"title": "<p>Chaque contenu clignotant, vérifie-t-il une de ces conditions ?</p>\n<ul>\n<li>La durée du mouvement est inférieure ou égale à 5 secondes ;</li>\n<li>La personne utilisatrice peut arrêter et relancer le clignotement ;</li>\n<li>La personne utilisatrice peut afficher et masquer le contenu clignotant ;</li>\n<li>La personne utilisatrice peut afficher la totalité de l’information sans le clignotement.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>1.3.4 (AA) Orientation</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.10",
+					"title": "<p>Le contenu proposé est consultable quelle que soit l’orientation de l’écran (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.10.1",
+							"title": "<p>Chaque contenu vérifie-t-il ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>La consultation est possible, quel que soit le mode d’orientation de l’écran.</li>\n<li>Le contenu proposé reste le même, quel que soit le mode d’orientation de l’écran utilisé même si sa présentation et le moyen d’y accéder peuvent différer.</li>\n</ul>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.5.1 (A) Pointer Gestures</li>\n</ul>",
+							"techniques": "<ul>\n<li>G215</li>\n<li>G216</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.11",
+					"title": "<p>Les fonctionnalités disponibles ou utilisables au moyen d’un geste complexe sont disponibles ou utilisables au moyen d’un geste simple (hors cas particuliers)</p>\n",
+					"level": "A",
+					"tests": [
+						{
+							"id": "13.11.1",
+							"title": "<p>Chaque fonctionnalité disponible ou utilisable suite à un contact multipoint est-elle également disponible ou utilisable suite à un contact en un point unique de l’écran (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "13.11.2",
+							"title": "<p>Chaque fonctionnalité disponible ou utilisable suite à un geste basé sur le suivi d’une trajectoire sur l’écran est-elle également disponible ou utilisable suite à un contact en un point unique de l’écran (hors cas particuliers) ?</p>\n"
+						}
+					],
+					"references": {
+						"wcag": {
+							"criteria": "<ul>\n<li>2.5.2 (A) Pointer Cancellation</li>\n</ul>"
+						}
+					}
+				},
+				{
+					"id": "13.12",
+					"title": "<p>Chaque fonctionnalité activable par la réalisation d’actions simultanées est-elle aussi activable sans action simultanée (hors cas particuliers) ?</p>\n",
+					"tests": [
+						{
+							"id": "13.12.1",
+							"title": "<p>Chaque fonctionnalité activable par la réalisation d’actions simultanées est-elle aussi activable sans action simultanée (hors cas particuliers) ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "13.13",
+					"title": "<p>Les fonctionnalités de mouvement de glissement peuvent être réalisées par une action simple (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "13.13.1",
+							"title": "<p>Chaque fonctionnalité de mouvement de glissement peut-elle être réalisée par une action simple (hors cas particuliers) ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "13.14",
+					"title": "<p>Les actions déclenchées au moyen d’un dispositif de pointage à contact unique peuvent faire l’objet d’une annulation (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "13.14.1",
+							"title": "<p>Les actions déclenchées au moyen d’un dispositif de pointage à contact unique de l’écran vérifient-elles l’une de ces conditions (hors cas particuliers)</p>\n<ul>\n<li>L’action est déclenchée au moment où le dispositif de pointage est relâché ou relevé.</li>\n<li>L’action est déclenchée au moment où le dispositif de pointage est pressé ou posé puis annulée lorsque le dispositif de pointage est relâché ou relevé.</li>\n<li>Un mécanisme est disponible pour abandonner (avant achèvement de l’action) ou annuler (après achèvement) l’exécution de l’action.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Le point de contact est unique par opposition à contact multipoint mais cela n’implique pas qu’il soit fixe sur l’écran.</p>\n<p>Deux exemples de mécanisme mis en place pour annuler ou abandonner une action déclenchée au moyen d’un dispositif de pointage sur un point de contact unique de l’écran :</p>\n<ul>\n<li>Une fenêtre modale permettant d’annuler l’action après son achèvement ;</li>\n</ul>\n<ul>\n<li>Pour une fonction de glisser/déposer, le fait d’abandonner l’action si l’utilisateur relâche l’élément en dehors de la zone cible.</li>\n</ul>"
+				},
+				{
+					"id": "13.15",
+					"title": "<p>Les fonctionnalités qui impliquent un mouvement de l’appareil ou vers l’appareil peuvent être satisfaites de manière alternative (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "13.15.1",
+							"title": "<p>Les fonctionnalités disponibles en bougeant l’appareil peuvent-elles être accomplies avec des composants d’interface utilisateur (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "13.15.2",
+							"title": "<p>Les fonctionnalités disponibles en faisant un geste en direction de l’appareil peuvent-elles être accomplies avec des composants d’interface utilisateur (hors cas particuliers) ?</p>\n"
+						},
+						{
+							"id": "13.15.3",
+							"title": "<p>La personne utilisatrice a-t-elle la possibilité de désactiver la détection du mouvement pour éviter un déclenchement accidentel de la fonctionnalité (hors cas particuliers) ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "13.16",
+					"title": "<p>Pour chaque application qui intègre une fonctionnalité de répétition des touches, la répétition est ajustable (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "13.16.1",
+							"title": "<p>Pour chaque application qui intègre une fonctionnalité de répétition des touches, les conditions suivantes sont-elles respectées ?</p>\n<ul>\n<li>Le délai de déclenchement de la fonction de répétition peut être paramétré à 2 secondes au moins ;</li>\n<li>Le délai entre deux répétitions peut être paramétré au moins à 2 secondes</li>\n</ul>\n"
+						}
+					]
+				},
+				{
+					"id": "13.17",
+					"title": "<p>Pour chaque composant de verrouillage des touches d'un clavier virtuel ou d'un composant à bascule, son état est restitué d’une part de manière visuelle et d’autre part de manière haptique ou sonore</p>\n",
+					"tests": [
+						{
+							"id": "13.17.1",
+							"title": "<p>Chaque composant de verrouillage ou à bascule vérifie-t-il dans un mode opératoire ces conditions :</p>\n<ul>\n<li>L'état est restitué de manière visible</li>\n<li>L'état est restitué de manière haptique ou sonore</li>\n</ul>\n"
+						}
+					]
+				},
+				{
+					"id": "13.18",
+					"title": "<p>Un mode de l'interface conserve les préférences de la personne utilisatrice (hors cas particulier)</p>\n",
+					"tests": [
+						{
+							"id": "13.18.1",
+							"title": "<p>L’interface prend-elle en compte les paramétrages de couleurs et contrastes de la personne utilisatrice ?</p>\n"
+						},
+						{
+							"id": "13.18.2",
+							"title": "<p>L’interface prend-elle en compte les paramétrages de taille et type de police d'affichage de la personne utilisatrice ?</p>\n"
+						},
+						{
+							"id": "13.18.3",
+							"title": "<p>L’interface prend-elle en compte d’autres paramétrages de la personne utilisatrice tels que taille de pointeur, taille de curseur de texte… ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>La consultation de l'état du composant ne doit pas modifer cet état</p>\n<p>La personne utilisatrice peut définir des paramétrages spécifiques dans l’agent utilisateur ou dans le système d’exploitation. Dans la mesure du possible ces réglages doivent être respectés dans l’interface utilisateur sauf si leur surcharge est essentielle ou si cela est techniquement impossible (p. ex. indisponibiité de la valeur du réglage).</p>\n<p>Les paramètres incluent notamment le contraste (modes Clair, Sombre ou Fort contraste p. ex.), la taille de police, les tailles du pointeur et du curseur.</p>\n<p>P. ex. la propriété CSS force-color-adjust ou l’attribut booléen userscalable=0 de l’élément HTML <code>&lt;meta&gt;</code> d’attribut name valant viewport sont à utiliser avec précaution, uniquement dans le cas où cela est essentiel.</p>"
+				}
+			]
+		},
+		{
+			"id": "14",
+			"title": "14. Documentation et fonctionnalités d’accessibilité",
+			"criteria": [
+				{
+					"id": "14.1",
+					"title": "<p>Les informations décrivant le service incluent les fonctionnalités d’accessibilité disponibles, leur exploitation, le service support et la compatibilité avec les technologies d'assistance</p>\n",
+					"tests": [
+						{
+							"id": "14.1.1",
+							"title": "<p>L'information inclut-elle une description des fonctionnalités d’accessibilité proposées ?</p>\n"
+						},
+						{
+							"id": "14.1.2",
+							"title": "<p>L'information inclut-elle un guide d’utilisation des fonctionnalités d’accessibilité ?</p>\n"
+						},
+						{
+							"id": "14.1.3",
+							"title": "<p>L'information inclut-elle une liste des non-conformités ou une description des éléments non conformes ?</p>\n"
+						},
+						{
+							"id": "14.1.4",
+							"title": "<p>L'information inclut-elle la présence et la description d’un service support, si nécessaire ?</p>\n"
+						}
+					],
+					"technicalNotes": "<p>Il est recommandé de documenter les propriétés et caractéristiques d’accessibilité numérique des documents à l’aide de vocabulaires standardisés. Et ce techniquement dans leurs métadonnées, et de façon lisible par la personne utilisatrice.</p>\n<p>P. ex. Les techniques basées sur RDFa ou Microdata sont utilisables pour le format Web avec les vocabulaires relatifs à l’accessibilité numérique de l’œuvre de Schema.org. Ou la liste 196 du code Détail d’accessibilité de publication numérique des préconisations ONIX pour le format EPUB.</p>"
+				},
+				{
+					"id": "14.2",
+					"title": "<p>Le mécanisme d'activation de chaque fonctionnalité d'accessibilité nécessaire pour répondre à un besoin spécifique est adapté à ce besoin (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "14.2.1",
+							"title": "<p>Le mécanisme d’activation de chaque fonctionnalité d’accessibilité répond-il aux besoins des personnes utilisatrices concernées (hors cas particuliers) ?</p>\n"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "15",
+			"title": "15. Outils d’édition",
+			"criteria": [
+				{
+					"id": "15.1",
+					"title": "<p>Chaque outil d’édition permet de définir les informations d’accessibilité nécessaires pour créer un contenu conforme aux règles d’accessibilité numérique</p>\n",
+					"tests": [
+						{
+							"id": "15.1.1",
+							"title": "<p>Chaque outil d’édition qui crée du contenu au format web (HTML, CSS) permet-il de définir les informations d’accessibilité nécessaires pour créer un contenu conforme au RGAA ?</p>\n"
+						},
+						{
+							"id": "15.1.2",
+							"title": "<p>Chaque outil d’édition qui crée du contenu au format bureautique permet-il de définir les informations d’accessibilité nécessaires pour créer un contenu conforme au RGAA ?</p>\n"
+						},
+						{
+							"id": "15.1.3",
+							"title": "<p>Chaque outil d’édition qui crée du contenu diffusé dans une application mobile permet-il de définir les informations d’accessibilité nécessaires pour créer un contenu conforme au RGAA ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "15.2",
+					"title": "<p>Chaque outil d’édition permet et facilite la production de contenus conformes aux règles d’accessibilité numérique</p>\n",
+					"tests": [
+						{
+							"id": "15.2.1",
+							"title": "<p>Chaque outil d’édition met-il à disposition des aides pour créer du contenu conforme ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "15.3",
+					"title": "<p>Chaque fonctionnalité de transformation (structure, encodage...) d'un outil d'édition doit préserver l'accessibilité (hors cas particuliers)</p>\n",
+					"tests": [
+						{
+							"id": "15.3.1",
+							"title": "<p>Le contenu généré par chaque transformation des contenus est-il conforme (hors cas particuliers) ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "15.4",
+					"title": "<p>L’outil d’édition fournit des suggestions de correction pour chaque erreur relevée par ses fonctionnalités de tests d'accessibilité</p>\n",
+					"tests": [
+						{
+							"id": "15.4.1",
+							"title": "<p>Pour chaque erreur d’accessibilité relevée par un test d’accessibilité automatique ou semi-automatique, l’outil d’édition fournit-il des suggestions de correction ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "15.5",
+					"title": "<p>Pour chaque ensemble de modèles au moins un modèle clairement identifiable comme tel permet de répondre aux règles d’accessibilité numérique</p>\n",
+					"tests": [
+						{
+							"id": "15.5.1",
+							"title": "<p>Existe-t-il au moins un modèle permettant de répondre aux règles d'accessibilité numérique dans chaque ensemble de modèle ?</p>\n"
+						},
+						{
+							"id": "15.5.2",
+							"title": "<p>Chaque modèle répondant aux règles d'accessibilité est-il identifiable comme tel ?</p>\n"
+						}
+					],
+					"technicalNotes": "<ul>\n<li>Le modèle doit être conforme aux exigences d'accessibilité ET permettre de créer du contenu conforme aux exigences d'accessibilité</li>\n</ul>\n<ul>\n<li>Les différents formats de destination du modèle doivent être testés.</li>\n</ul>"
+				}
+			]
+		},
+		{
+			"id": "16",
+			"title": "16. Authentification et captcha",
+			"criteria": [
+				{
+					"id": "16.1",
+					"title": "<p>Le nom accessible de chaque test CAPTCHA permet d’identifier sa nature et sa fonction et identifie ses alternatives</p>\n",
+					"tests": [
+						{
+							"id": "16.1.1",
+							"title": "<p>Le nom accessible de chaque test ou CAPTCHA permet-il d’identifier la nature et la fonction du test ou du CAPTCHA ?</p>\n"
+						},
+						{
+							"id": "16.1.2",
+							"title": "<p>Le nom accessible de chaque test ou CAPTCHA permet-il d’identifier ses alternatives ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "16.2",
+					"title": "<p>Chaque CAPTCHA propose une solution alternative pour différents types de perception sensorielle afin d’accommoder différents types de limitations fonctionnelles</p>\n",
+					"tests": [
+						{
+							"id": "16.2.1",
+							"title": "<p>Pour chaque CAPTCHA visuel ou audio, existe-t-il au moins un CAPTCHA textuel simple ?</p>\n"
+						}
+					]
+				},
+				{
+					"id": "16.3",
+					"title": "<p>Aucune étape d’un processus d’authentification ne requiert de test cognitif</p>\n",
+					"tests": [
+						{
+							"id": "16.3.1",
+							"title": "<p>Si une étape de processus d'authentification requiert un test cognitif alors au moins une de ces conditions est-elle respectée ?</p>\n<ul>\n<li>une autre méthode d’authentification, qui ne repose pas sur un test cognitif, est proposée</li>\n<li>un mécanisme est disponible pour aider la personne utilisatrice à compléter le test cognitif</li>\n<li>le test cognitif consiste à reconnaître des objets</li>\n<li>le test cognitif consiste à identifier un contenu cryptique ou non textutel que la personne utilisatrice a fourni au site web</li>\n</ul>\n"
+						}
+					]
+				},
+				{
+					"id": "16.4",
+					"title": "<p>Chaque fonctionnalité d’identification ou de contrôle qui repose sur l’utilisation de caractéristiques biologiques de la personne utilisatrice dispose d’une méthode alternative</p>\n",
+					"tests": [
+						{
+							"id": "16.4.1",
+							"title": "<p>Chaque fonctionnalité d’identification ou de contrôle qui repose sur l’utilisation de caractéristiques biologiques de la personne utilisatrice respecte-t-elle une de ces conditions ?</p>\n<ul>\n<li>Il existe une alternative qui ne repose pas sur une caractéristique biologique de la personne utilisatrice.</li>\n<li>Il existe une alternative reposant sur une caractéristique biologique de la personne utilisatrice qui est suffisamment différente de la caractéristique biologique initialement demandée.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<ul>\n<li>Un contenu cryptique ou non textuel peut par exemple être un son, une image ou un média fourni antérieurement par la personne utilisatrice.</li>\n</ul>\n<ul>\n<li>Si aucun test cognitif n'est proposé lors d’un processus d’authentification alors le critère est conforme.</li>\n</ul>"
+				}
+			]
+		},
+		{
+			"id": "17",
+			"title": "17. Communication en temps réel",
+			"criteria": [
+				{
+					"id": "17.1",
+					"title": "<p>Chaque fonctionnalité de restitution d'échanges écrits en temps réel (RTT) les présente sous forme de blocs de texte classés par ordre chronologique</p>\n",
+					"tests": [
+						{
+							"id": "17.1.1",
+							"title": "<p>Pour chaque fonctionnalité de communication écrite en temps réel, les messages respectent-ils ces conditions (hors cas particuliers) ?</p>\n<ul>\n<li>Les messages reçus et envoyés sont présentés sous forme de blocs séparés dans la présentation ;</li>\n<li>Les messages reçus et envoyés sont classés par ordre chronologique.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>Le découpage en blocs est a minima réalisé sur la base de la ponctuation ou au bout de 5 secondes sans saisie. Une analyse linguistique peut être utilisée dans le cas des écritures sans ponctuation.</p>"
+				},
+				{
+					"id": "17.2",
+					"title": "<p>Chaque fonctionnalité de restitution d'échanges écrits en temps réel (RTT) différencie les textes reçus et envoyés et indique leurs sources</p>\n",
+					"tests": [
+						{
+							"id": "17.2.1",
+							"title": "<p>Pour chaque fonctionnalité de communication écrite en temps réel, les messages respectent-ils ces conditions ?</p>\n<ul>\n<li>Les messages reçus et envoyés sont séparés dans la présentation ;</li>\n<li>La présentation permet d’identifier la nature du message (reçu ou envoyé) ;</li>\n<li>La nature du message (reçu ou envoyé) est restitué aux technologies d’assistance ;</li>\n<li>La présentation permet d’identifier la source du message ;</li>\n<li>La source du message est restitué aux technologies d’assistance ;</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>L’identification des sources permet de les différencier sans s’appuyer nécessairement sur les identités réelles (personne 1, personne 2 est suffisant par ex.)</p>"
+				},
+				{
+					"id": "17.3",
+					"title": "<p>Chaque fonctionnalité permettant des échanges écrits en temps réel (RTT) en direct permet de consulter l'ensemble des échanges textuels</p>\n",
+					"tests": [
+						{
+							"id": "17.3.1",
+							"title": "<p>Chaque fonctionnalité de restitution d'échanges écrits en temps réel (RTT) permet-elle de consulter l'ensemble des échanges :</p>\n<ul>\n<li>pendant la communication ;</li>\n<li>après la cloture de celle-ci si elle a été enregistrée.</li>\n</ul>\n"
+						}
+					],
+					"technicalNotes": "<p>C’est une bonne pratique que la consultation des messages existants ne soit pas perturbée par l’arrivée de nouveaux messages.</p>"
+				},
+				{
+					"id": "17.4",
+					"title": "<p>Chaque fonctionnalité permettant de communiquer oralement en direct est évaluée en utilisant le chapitre 6 de la norme EN301549 pour les communications bidirectionnelles en temps réel.</p>\n",
+					"tests": [
+						{
+							"id": "17.4.1",
+							"title": "<p>Chaque fonctionnalité permettant de communiquer oralement en direct et par écrit est évaluée en utilisant le chapitre 6 de la norme EN301549 pour les communications bidirectionnelles en temps réel.</p>\n"
+						}
+					]
+				}
+			]
+		}
+	]
+}
